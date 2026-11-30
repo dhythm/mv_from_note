@@ -1,0 +1,14 @@
+# サムネイルの生成（2026-11-30）
+
+- 絵: Codex CLI 0.164.0 の `codex exec`（`-s read-only -m gpt-6.1-sol`）で、Codex 内蔵の image_gen（GPT Image）を 1 回呼んだ。既定の `gpt-6.2-sol` は ChatGPT アカウントで使えず（model_not_found）、-m で指定した。
+- 参照画像: 本編 01 の天秤のコマ（`video/out/review/still_12_4.png`、`node render.mjs stills 1 12.4`）。
+- 出力: 1672×941 の PNG（`~/.codex/generated_images/01a22b3a-f34e-7dd1-b9ab-1c1a7f3fa0c0/exec-669ecb33-9640-4de3-82eb-e5c005387192.png`。リポジトリには入れない）。
+- 題字: 生成させず、`video/tools/thumbnail.py` が Noto Sans JP で重ね、1280×720 の JPG にした（日本語の題字の崩れを避けるため）。
+- 確認: 重い琥珀の側が下がり、軽い青の側が上がる。皿は鎖で吊られて水平。
+
+## プロンプト（入力した文のまま）
+
+A 16:9 YouTube thumbnail background image, 1536x864. Clean minimal 3D render in the same style as the attached reference frame: warm off-white paper-colored background (#F7F4EE) with a very faint dot grid, soft daylight, soft contact shadows, matte materials.
+Composition: the right 55% of the frame shows a simple brass balance scale, clearly tilted down to the right. One amber/ochre cube (#B87A3E) sits on the lower right pan; the higher left pan holds a smaller navy blue cube (#1F4E89) that is visibly lighter. Physically correct: the heavier side is lower, both pans hang level from their chains. Slight low camera angle, gentle depth of field, the scale large and confident in frame.
+The left 45% of the frame is completely empty, flat paper-colored background with no objects, reserved for a title to be added later.
+No text, no letters, no numbers, no logos, no people, no hands.

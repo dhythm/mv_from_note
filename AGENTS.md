@@ -123,6 +123,19 @@
 - BGMはエンドロゴの終わりまで覆うように編集し、ロゴの終了に合わせて収める（「BGMの選定」の尺の扱いに従う）。
 - 確認時は、エンドロゴの区間を実際に再生し、アニメーションのタイミング・最後の保持・音の終わり方を確認したうえで報告する。
 
+## サムネイル
+
+2026-11-30のユーザー指示。今後の作品のサムネイルに適用する。
+
+- **サムネイルは Codex CLI（`codex exec`）を呼び出し、Codex 内蔵の `image_gen`（GPT Image）で作る。** `OPENAI_API_KEY` は要らない（Codex のログインを使う）。Pillow の合成だけで作らない。
+- 1280×720（16:9）。置き場所は `assets/thumbnail/youtube-thumbnail-1280x720.jpg`。プロンプトと生成方法（モデル、参照画像）は `assets/thumbnail/thumbnail_prompt.txt` に残す。生成したままの PNG（`~/.codex/generated_images/` にできる）はリポジトリに入れない。
+- 本編の画風に合わせるため、本編のコマ（`node render.mjs stills` の書き出し）を参照画像として渡す。日本語の題字は生成で崩れやすいので、題字を生成に任せる場合は一字ずつ確かめ、崩れたら題字は本編の書体（Noto Sans JP）で後から重ねる。
+- 呼び出し方（プロンプトはファイルに書いて標準入力で渡し、最後に `-` を置く。`-i` は複数ファイルを取るので、引数でプロンプトを渡すと画像のパスとして読まれて失敗する）:
+  `{ printf '%s\n\n' "Use the built-in image_gen tool exactly once to generate one image from the following prompt, passing the prompt as written. Do not write or edit any files and do not run shell commands. After it is generated, reply with only the saved file path."; cat prompt.txt; } | codex exec --skip-git-repo-check -s read-only -m <モデル> -i <参照画像> -`
+- `-s read-only` で呼び、ファイルの変換・配置は呼んだ側で行う。生成は 1〜3 分かかるので、タイムアウトは長め（10分）にする。
+- `~/.codex/config.toml` の既定モデルが ChatGPT アカウントで使えないことがある（2026-11-30、`gpt-6.2-sol` は `model_not_found`、`-m gpt-6.1-sol` で生成できた）。失敗したら `~/.codex/sessions/` の直近で画像を生成できたセッションのモデルを `-m` で指定する。ユーザーの設定ファイルは書き換えない。
+- 一文の主張に沿った絵にし、物の数や重さの因果が意味を運ぶ絵（天秤など）は、生成後に因果の向きを確かめる（生成動画で破綻した。「外部サービスによる動画生成」と同じ注意）。
+
 ## 20261007の企画から次回へ
 
 `20261007_担当者が言った日付を並べても、スケジュールにはならない/feedback.md` のうち、次回の企画に残す判断。同企画の完成動画を作り直す指示ではない。動きの型は「動きの強さ」、音源の選び方と尺は「BGMの選定」に従い、ここでは繰り返さない。
@@ -267,6 +280,7 @@
 | Previs 動作ライブラリ | 丸頭キャラの短い動作53本（4秒・854×480・音なし。基本の動作、感情、身ぶり、仕事、2人、比喩）。人物の動きを仮置きして構図や流れを試す | このリポジトリの外の `~/local/previs-motion-library`（GitHub は `dhythm/previs-motion-library`、private）。`catalog.json` で探し、`index.html` で見る。使う動画は企画フォルダへコピーして、引き渡し一式に含める | 人物の動きが要るときは、新しく生成する前にここを見る。480p なので完成映像の主画面には粗い。動作を足す生成は「外部サービスによる動画生成」の承認条件に従う。生成物を公開で配布してよいかの利用条件は未確認 |
 | GIMP・Inkscape | 画像の加工、ベクター素材 | コマンド `gimp`・`inkscape`。Inkscape は MCP（`mcp__inkscape__*`）もある | 「素材の企画・依頼・採用」 |
 | PhotoCraft・VectorCraft | 画像の編集、ベクターの作図 | MCP（`mcp__photocraft__*`・`mcp__vectorcraft__*`） | 同上 |
+| Codex CLI（GPT Image） | サムネイルの生成 | `codex exec` で Codex 内蔵の `image_gen` を呼ぶ。`-s read-only`、プロンプトは標準入力、モデルは `-m` で指定 | 「サムネイル」 |
 
 ### 本編を組む・仕上げる（制作側）
 
