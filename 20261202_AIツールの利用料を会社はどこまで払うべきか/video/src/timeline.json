@@ -1,0 +1,15 @@
+{
+ "fps": 30,
+ "bpm": 120,
+ "logoDur": 5.5,
+ "cuts": [
+  {"id": "01", "beats": 18, "voice": 2.0},
+  {"id": "02", "beats": 34, "voice": 0.5},
+  {"id": "03", "beats": 38, "voice": 0.5},
+  {"id": "04", "beats": 38, "voice": 0.5},
+  {"id": "05", "beats": 49, "voice": 0.5},
+  {"id": "06", "beats": 36, "voice": 0.5},
+  {"id": "07", "beats": 18, "voice": 0.5},
+  {"id": "08", "beats": 43, "voice": 0.5}
+ ]
+}

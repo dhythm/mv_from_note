@@ -1,0 +1,14 @@
+# サムネイルの生成（2026-12-02）
+
+- 絵: Codex CLI の `codex exec`（`-s read-only -m gpt-6.1-sol`）で、Codex 内蔵の image_gen（GPT Image）を 1 回呼んだ。
+- 参照画像: 本編 04 の棒と 60万円の線のコマ（`video/out/review/still_58.png`、`node render.mjs stills 1 58`）。
+- 出力: 1672×941 の PNG（`~/.codex/generated_images/01a234a8-b3ee-7b90-a1ac-80b3088dece2/exec-30b0ca93-1b60-4810-81de-fb97231a9b9e.png`。リポジトリには入れない）。
+- 題字: 生成させず、`video/tools/thumbnail.py` が Noto Sans JP で重ね、1280×720 の JPG にした。
+- 確認: 線は黒＋青の積んだ棒の上端。緑は線を超え、赤は線の下で止まる（本編 04 と同じ向き）。
+
+## プロンプト（入力した文のまま）
+
+A 16:9 YouTube thumbnail background image, 1536x864. Clean minimal 3D render in the same style as the attached reference frame: warm off-white paper-colored background (#F7F4EE) with a very faint dot grid, soft daylight, soft contact shadows, matte materials.
+Composition: the right 55% of the frame shows three simple square bars standing on the floor, seen from a slightly low angle. Left bar: a black bar (#1A1916) with a smaller navy blue block (#1F4E89) stacked exactly on top of it. A thin straight black horizontal line runs across all three bars exactly at the top of the blue block. Middle bar: a green bar (#1E8A4A) that is clearly taller and rises above the thin line. Right bar: a red bar (#C5382B) that is clearly shorter and stops well below the thin line. Bars large and confident in frame, gentle depth of field.
+The left 45% of the frame is completely empty, flat paper-colored background with no objects, reserved for a title to be added later.
+No text, no letters, no numbers, no logos, no people, no hands.
