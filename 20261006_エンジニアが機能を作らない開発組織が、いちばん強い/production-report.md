@@ -69,7 +69,7 @@ npx remotion render src/index.ts Main output/main.mp4
 ```
 
 `remotion.config.ts` で `Config.setChromiumOpenGlRenderer("angle")` を設定済み（`colorKey` のWebGLに必要）。
-`video/public/` が空の場合は `assets/` の `cut-A/B-…-5s.mp4`・`bgm-115s.wav`・`fonts/NotoSansJP-wght.ttf` を `cut-A.mp4`/`cut-B.mp4`/`bgm.wav`/`NotoSansJP.ttf` としてコピーする。
+`video/public/` が空の場合は `assets/video-review/` の `cut-A/B-…-5s.mp4`、`assets/` の `bgm-115s.wav`・`fonts/NotoSansJP-wght.ttf` を `cut-A.mp4`/`cut-B.mp4`/`bgm.wav`/`NotoSansJP.ttf` としてコピーする。
 
 ## プロジェクト構成
 

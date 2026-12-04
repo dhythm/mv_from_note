@@ -5,7 +5,7 @@
 - 完成動画：`output/final.mp4`（`video/out/final.mp4` の写し。1920×1080・30fps・2:35.0＝本編 2:29.5＋エンドロゴ 5.5 秒、H.264／AAC。Git 管理外）
 - サムネイル：`assets/thumbnail/youtube-thumbnail-1280x720.jpg`（絵は Codex CLI の GPT Image、題字は `video/tools/thumbnail.py` で重ねた。生成の記録は `assets/thumbnail/thumbnail_prompt.txt`）
 - 制作一式：`video/`（再現手順は `video/README.md`）
-- 採用した生成動画 1 本（07）：`assets/videos/adopted/cut07_hesitate.mp4`（ほかの 3 本は不採用。同じフォルダに残してある）。原本 8 本と生成の記録：`assets/videos/flow/`（`prompts.md`）。mp4 はリポジトリの `.gitignore`（`*.mp4`）で Git 管理外。引き渡しで要る場合は別途共有が要る
+- 採用した生成動画 1 本（07）：`assets/videos/adopted/cut07_hesitate.mp4`（ほかの 3 本は不採用。同じフォルダに残してある）。原本 8 本と生成の記録：`assets/videos/flow/`（`prompts.md`）。採用の `cut07_hesitate.mp4` は再現に必要なため `.gitignore`（`*.mp4`）を越えてコミットしてある。不採用と原本の mp4 は Git 管理外
 
 ## 企画書から変えたこと
 

@@ -5,7 +5,7 @@
 - 完成動画：`output/final.mp4`（`video/out/final.mp4` の写し。1920×1080・30fps・2:59.5＝本編 2:54.0＋エンドロゴ 5.5 秒、H.264／AAC。Git 管理外）
 - サムネイル：`assets/thumbnail/youtube-thumbnail-1280x720.jpg`（`video/tools/thumbnail.py`。右は `cut04_night_v2.mp4` の 2 秒目のコマ）
 - 制作一式：`video/`（再現手順は `video/README.md`）
-- 採用した生成動画 2 本：`assets/videos/adopted/`、原本と生成指示：`assets/videos/dreamina/`（`prompts.json`、`state.json`、`canvas.json`）。mp4 はリポジトリの `.gitignore`（`*.mp4`）で採用版も原本も Git 管理外。引き渡しで要る場合は別途共有が要る
+- 採用した生成動画 2 本：`assets/videos/adopted/`、原本と生成指示：`assets/videos/dreamina/`（`prompts.json`、`state.json`、`canvas.json`）。採用版の mp4 は再現に必要なため `.gitignore`（`*.mp4`）を越えてコミットしてある。原本の mp4 は Git 管理外
 
 ## 企画書から変えたこと
 

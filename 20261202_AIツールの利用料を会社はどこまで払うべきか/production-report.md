@@ -5,7 +5,7 @@
 - 完成動画：`output/AIツールの利用料を会社はどこまで払うべきか.mp4`（`video/out/final.mp4` の写し。YouTube 用にフォルダ名から日付を除いた名前。同名の .jpg はサムネイルの写し。1920×1080・30fps・2:22.5＝本編 2:17.0＋エンドロゴ 5.5 秒、H.264／AAC。Git 管理外）
 - サムネイル：`assets/thumbnail/youtube-thumbnail-1280x720.jpg`（絵は Codex CLI の GPT Image、題字は `video/tools/thumbnail.py` で重ねた。記録は `assets/thumbnail/thumbnail_prompt.txt`）
 - 制作一式：`video/`（再現手順は `video/README.md`）
-- 採用した生成動画 2 本：`assets/videos/adopted/cut01_typing.mp4`、`cut03_printer.mp4`。原本 4 本（不採用 2 本を含む）と生成の記録は `assets/videos/flow/`（`prompts.md`）。mp4 は `.gitignore`（`*.mp4`）で Git 管理外
+- 採用した生成動画 2 本：`assets/videos/adopted/cut01_typing.mp4`、`cut03_printer.mp4`。原本 4 本（不採用 2 本を含む）と生成の記録は `assets/videos/flow/`（`prompts.md`）。採用 2 本は再現に必要なため `.gitignore`（`*.mp4`）を越えてコミットしてある。不採用の原本は Git 管理外
 
 ## 企画書から変えたこと
 

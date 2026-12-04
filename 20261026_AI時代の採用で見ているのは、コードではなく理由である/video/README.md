@@ -5,7 +5,7 @@
 ## 再現手順（このフォルダで）
 
 1. Node.js・Python 3・ffmpeg を用意し、`npm ci`、`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`。
-2. 実写の原本: `footage-src/Speed_typing_with_dvorak.webm` を取得する（Wikimedia Commons・CC0。URL と sha256 は `../references.md`。Git 管理外）。
+2. 実写の原本: `footage-src/Speed_typing_with_dvorak.webm`（Wikimedia Commons・CC0。URL と sha256 は `../references.md`）。再現のため `.gitignore` を越えてコミットしてある。
 3. 素材: `node tools/prepare-public.mjs`（`render.mjs` も最初に実行する）。企画フォルダ `../assets/` の書体・ロゴを `public/` へコピーし、実写の原本 0:09–0:22 を 180° 回転・上部の天板を切り落として `public/typing/f001.jpg…`（30fps）へ書き出す。
 4. ナレーション: 完成版に使った `audio/voice/*.mp3`（10区切り）を同梱済み。そのまま再出力する場合はAPI呼び出し不要。原稿変更時だけ `.venv/bin/python audio/tts.py`（ElevenLabs `eleven_v4`、声 Kouichi。原稿 `audio/narration.json` が変わった区切りだけ生成。キーは環境変数 `ELEVENLABS_API_KEY` かリポジトリ直下の `.env`）。記録は `audio/voice/log.json`。
 5. BGM・効果音: `.venv/bin/python audio/bgm.py` → `audio/bgm.wav`、`public/bgm.m4a`（固定シード）。混ぜる: `.venv/bin/python audio/mix.py` → `public/mix.m4a`。
@@ -47,4 +47,4 @@ Python（numpy/scipy）で合成。音楽生成サービスは使っていない
 
 ## 保存対象
 
-制作ソース・設定・依存関係の固定情報・生成／点検スクリプト・ナレーション音声（`audio/voice/`）を Git 管理する。`public/`、`footage-src/`、生成音源（bgm／mix）、書き出し・確認画像・キャッシュは管理対象外（`video/.gitignore`）。
+制作ソース・設定・依存関係の固定情報・生成／点検スクリプト・ナレーション音声（`audio/voice/`）を Git 管理する。`public/`、生成音源（bgm／mix）、書き出し・確認画像・キャッシュは管理対象外（`video/.gitignore`）。
