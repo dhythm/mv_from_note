@@ -1,0 +1,14 @@
+# サムネイルの生成記録
+
+方法: Codex CLI（codex exec -s read-only -m gpt-6.1-sol）で Codex 内蔵の image_gen（GPT Image）を1回呼んだ（2026-12-04、生成1回）。
+参照画像: 本編のコマ video/out/review/still_136.png（07 の回る輪）。
+題字は生成させず、video/tools/thumbnail.py で本編の書体（Noto Sans JP）を重ねた:
+  AI時代の勉強法 / 基礎は、 / 昔のまま。 / 違うのは速さ。（墨の帯）
+生成したままの PNG はリポジトリに入れない。
+
+## プロンプト
+
+A 16:9 YouTube thumbnail background image, 1536x864. Clean minimal 3D render in the same style as the attached reference frame: warm off-white paper-colored background (#F7F4EE) with a very faint dot grid, soft daylight, soft contact shadows, matte materials.
+Composition: the right 55% of the frame shows one large navy blue ring (#1F4E89), a smooth thin torus standing upright on the floor, spinning very fast: several faint translucent blue echo rings fan out behind it and a small black ball on the ring leaves a soft circular motion blur trail. Around it, five smaller navy rings stand in a neat row on a long black bar on the floor in front. The ring is large and confident in frame, gentle depth of field.
+The left 45% of the frame is completely empty, flat paper-colored background with no objects, reserved for a title to be added later.
+No text, no letters, no numbers, no logos, no people, no hands.
