@@ -1,0 +1,441 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI時代の勉強法。何をどう勉強すればいいか迷っている人へ｜動画企画書</title>
+<style>
+/* デジタル庁デザインシステム（DADS）のデザイントークン（@digital-go-jp/design-tokens）に沿ったスタイル。
+   20261102 の plan.html の style を複製。動画本編の配色とは別。 */
+:root{
+  --white:#ffffff;--black:#000000;
+  --gray-50:#f2f2f2;--gray-100:#e6e6e6;--gray-200:#cccccc;--gray-420:#949494;--gray-536:#767676;--gray-600:#666666;--gray-700:#4d4d4d;--gray-800:#333333;--gray-900:#1a1a1a;
+  --key-50:#e8f1fe;--key-100:#d9e6ff;--key-200:#c5d7fb;--key-900:#0017c1;--key-1000:#00118f;--key-1100:#000071;
+  --success-bg:#e6f5ec;--success-1:#259d63;--success-2:#197a4b;
+  --warning-bg:#fbf5e0;--warning-yellow-1:#b78f00;--warning-text:#806300;
+  --warning-orange-bg:#ffeee2;--warning-orange-1:#fb5b01;--warning-orange-2:#c74700;
+  --error-1:#ec0000;--focus-yellow:#ffd43d;--visited:#8b008b;
+  --font-sans:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  --font-mono:"Noto Sans Mono","Noto Sans JP",monospace;
+  --r-4:.25rem;--r-8:.5rem;--r-12:.75rem;--r-16:1rem;--r-full:624.9375rem;
+  --elevation-1:0 2px 8px 1px rgba(0,0,0,.1),0 1px 5px 0 rgba(0,0,0,.3);
+  --ink:var(--gray-900);--line:var(--gray-200);--mut:var(--gray-700);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--gray-800);font-family:var(--font-sans);font-size:1rem;font-weight:400;line-height:1.7;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+header .inner,main,nav .in,footer .inner{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--white);border-bottom:1px solid var(--gray-420)}
+header .inner{padding-top:40px;padding-bottom:24px}
+.strata{height:4px;background:var(--key-900)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.875rem;line-height:1.5;color:var(--gray-700);letter-spacing:.04em}
+h1{font-size:2.25rem;line-height:1.4;font-weight:700;color:var(--gray-900);letter-spacing:.01em;margin:16px 0 8px}
+h2{font-size:1.75rem;line-height:1.5;font-weight:700;color:var(--gray-900);margin:64px 0 24px;padding:0 0 8px;border-bottom:1px solid var(--gray-420);scroll-margin-top:72px}
+h3{font-size:1.25rem;line-height:1.5;font-weight:700;color:var(--gray-900);margin:32px 0 12px}
+.cuthead h3{margin:0}
+p{margin:0 0 16px}
+.lead{font-size:1.125rem;line-height:1.6;font-weight:700;color:var(--gray-900)}
+.small{font-size:.875rem;line-height:1.7;color:var(--gray-700)}
+b,strong{font-weight:700;color:var(--gray-900)}
+a{color:var(--key-1000);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:visited{color:var(--visited)}
+a:hover{color:var(--key-1100);text-decoration-thickness:3px}
+a:active{color:var(--warning-orange-2)}
+a:focus-visible{outline:4px solid var(--black);outline-offset:2px;background:var(--focus-yellow);color:var(--black);border-radius:var(--r-4)}
+.chip{display:inline-block;background:var(--key-50);color:var(--key-1000);border:1px solid var(--key-900);border-radius:var(--r-4);padding:2px 8px;font-size:.875rem;line-height:1.5;font-weight:700;letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.meta span{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r-4);padding:4px 12px;font-size:.875rem;line-height:1.5;color:var(--gray-800)}
+nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--gray-420);z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:12px;padding-bottom:12px;font-size:.875rem;line-height:1.5}
+nav a,nav a:visited{color:var(--key-1000);font-weight:700}
+.box{background:var(--white);border:1px solid var(--gray-420);border-radius:var(--r-8);padding:24px;margin:16px 0}
+.box > :last-child{margin-bottom:0}
+.box.accent{background:var(--key-50);border:1px solid var(--key-900);border-left:8px solid var(--key-900)}
+.box.accent .lead{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);font-size:1rem;line-height:1.7;margin:16px 0;border-top:1px solid var(--gray-420)}
+.tablewrap table{margin:0}
+th,td{border-bottom:1px solid var(--gray-420);padding:12px 16px;text-align:left;vertical-align:top}
+th{background:var(--gray-50);color:var(--gray-900);font-weight:700;font-size:.875rem;line-height:1.5;border-bottom:2px solid var(--gray-800);white-space:nowrap}
+tr:hover td{background:var(--key-50)}
+.cut{background:var(--white);border:1px solid var(--gray-420);border-radius:var(--r-16);padding:32px;margin:32px 0;scroll-margin-top:72px}
+.cuthead{display:flex;gap:16px;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--gray-200)}
+.cuthead p{margin:4px 0 0}
+.num{font-size:1.5rem;line-height:1;font-weight:700;color:var(--white);background:var(--key-900);border-radius:var(--r-8);min-width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none;font-feature-settings:"tnum"}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--gray-200);border-radius:var(--r-8);background:var(--white)}
+figure a:focus-visible{display:block;background:none}
+figcaption{font-size:.875rem;line-height:1.7;margin-top:8px;color:var(--gray-800)}
+.details{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 40px;margin-top:32px}
+.details p{margin:4px 0}
+.label{font-size:.875rem;line-height:1.3;font-weight:700;color:var(--key-1000);margin-top:20px;padding-left:8px;border-left:4px solid var(--key-900)}
+.details > div > .label:first-child{margin-top:0}
+.words{font-size:1.125rem;line-height:1.6;font-weight:700;color:var(--gray-900);margin:8px 0}
+.voice{background:var(--gray-50);border-left:4px solid var(--gray-600);border-radius:0 var(--r-4) var(--r-4) 0;padding:12px 16px;margin:8px 0;font-size:1rem;line-height:1.7;color:var(--gray-800)}
+ul{margin:8px 0 16px;padding-left:1.5em}
+li{margin:4px 0}
+li::marker{color:var(--gray-600)}
+code{font-family:var(--font-mono);background:var(--gray-50);border:1px solid var(--gray-200);padding:0 4px;border-radius:var(--r-4);font-size:.875em;color:var(--gray-900);word-break:break-all}
+.sw{display:inline-block;width:16px;height:16px;border-radius:var(--r-4);vertical-align:-3px;margin-right:8px;border:1px solid var(--gray-420)}
+footer{border-top:1px solid var(--gray-420);background:var(--gray-50);margin-top:80px;padding:24px 0;font-size:.875rem;color:var(--gray-700)}
+h2.part{margin-top:96px;padding:16px 24px;border:none;border-radius:var(--r-8);background:var(--gray-50);border-left:8px solid var(--gray-800);font-size:1.5rem}
+h2.part + .small{margin-top:-8px}
+.navsep{color:var(--gray-700);font-weight:700;padding-left:12px;border-left:1px solid var(--gray-420)}
+
+@media(max-width:760px){
+  header .inner,main,nav .in,footer .inner{padding:0 16px}
+  header .inner{padding-top:24px;padding-bottom:16px}
+  .frames,.details{grid-template-columns:1fr}
+  h1{font-size:1.75rem;line-height:1.5}
+  h2{font-size:1.5rem;margin-top:48px}
+  .cut{padding:20px;border-radius:var(--r-12)}
+  .box{padding:16px}
+  table{font-size:.875rem}
+  th,td{padding:8px 12px}
+  th{white-space:normal}
+}
+@media print{nav{position:static;box-shadow:none}.cut{break-inside:avoid}}
+
+</style>
+
+</head>
+<body>
+<header><div class="inner"><div class="eyebrow">動画企画 / 2026.12.04 <span class="chip">企画・絵コンテ</span></div>
+<h1>AI時代の勉強法。何をどう勉強すればいいか迷っている人へ</h1>
+<p class="lead">基礎は昔のまま、違うのは速さ。</p>
+<p>元記事：<a href="https://note.com/dhythm/n/na1102a43ec7b">AI時代の勉強法。何をどう勉強すればいいか迷っている人へ</a><br>
+原稿：<code>dhythm/private-note</code> の <code>Zettelkasten/PermanentNote/20261112_AI時代の勉強法。何をどう勉強すればいいか迷っている人へ.md</code>（本文は同梱しない）</p>
+<div class="meta"><span>16:9・1920×1080・毎秒30コマ</span><span>本編 2:17.2＋ロゴ 5.5秒＝2:22.7</span><span>本編7カット＋ロゴ</span><span>声 661字／画面 519字</span><span>絵コンテ16枚</span><span>ナレーションは制作工程</span><span>BGM・効果音は制作工程</span><span>実速再生は未確認</span></div>
+</div><div class="strata"></div></header>
+<nav><div class="in"><a href="#claim">この動画で伝える一文</a><a href="#viewer">視聴者</a><a href="#structure">構成と尺</a><a href="#cuts">カット表・絵コンテ</a><span class="navsep">詳細：</span><a href="#details">詳細（ここから下は補足）</a><a href="#roles">声・文字・素材の分担</a><a href="#claim-map">主張・根拠・留保の対応</a><a href="#handoff">企画側／制作側</a><a href="#design">デザインシステム（映像の文字・色・グリッド）</a><a href="#motion">動きの言語</a><a href="#symbols">記号と色</a><a href="#character">キャラ設定</a><a href="#swap">差し替え候補</a><a href="#assets">素材</a><a href="#sound">音</a><a href="#evidence">根拠</a><a href="#done">完成条件・確認状態</a></div></nav>
+<main>
+<h2 id="claim">この動画で伝える一文</h2>
+<div class="box accent"><p class="lead">基礎は昔のまま、違うのは速さ。</p></div>
+<p>15字、読点1。根拠、留保、数字はこの一文に入れない。</p>
+<p>01の「昔のまま。」と、07の「回す速さ。」で、同じ主張が通るようにします。02が定着の弱さと反復までのセット、03が48%と17%、04が90%と99%と森や林、05が手札、06が1週間と1日と5回と30倍です。</p>
+<p>留保は02の間違っていないことと定着しにくさ、03の答えをそのまま出す条件、04の一字一句ではないことと整理して読むこと、05のごくわずかであることと全員には求められないことと集合知、07の画面の不得意と自分の勉強法に置きます。最後は07で、原稿の「昔と同じです。違うのは回す速さ。」と、質を落とさずに数を回すこと、まず1周、で閉じます。視聴者への問いだけでは終わらせません。</p>
+
+<h2 id="viewer">視聴者</h2>
+<p>何をどう勉強すればいいか迷っていて、答えを先に知れば勉強したことになると思っている人。見終わったあと、根っこは昔からの基礎の積み上げで、違うのは回す速さだと分かり、まず1周回してみようと思えます。</p>
+
+<h2 id="structure">構成と尺</h2>
+<p>声は二つの型、定着の弱さ、実験の数字、本人の反復、手札、回す速さ、本人の結びを受け持ちます。文字は決め語と数字を受け持ちます。輪と棒は、回数と成績の向きを受け持ちます。全文字幕は足しません。写真も動画も使いません。図形と文字です。人物は描きません。</p>
+<p>本編137.2秒、全体142.7秒です。声は661字。5.5字/秒を仮の読み速度とすると120.2秒です。残りは7カット×約2秒（声の前0.5秒、後ろ約1.5秒）と、07で結びを受け取る約3秒です。5.5字/秒は過去の日本語ナレーションの実測（約5.5〜5.7字/秒）に合わせた目安で、語の読みと間で実測は変わります。制作側が声と画を合わせて調整します。読む速さを上げて詰めません。表の秒は0.1秒単位です。未丸めの合計は137.181…秒で、0.1秒単位にすると137.2秒です。各カットを0.1秒に丸めた合計は137.3秒になるので、07から0.1秒を寄せて137.2秒にしています。ロゴ5.5秒を足すと142.7秒です。2分30秒は超えません。2分の目安より、本編は17.2秒長いです。実験の三つの文、1週間と1日の二つの文、結びの原文、聞ける留保、カットごとの間を残した結果です。</p>
+<p>03の終わりで、沈む17%の棒へ<a href="#motion">ドリーイン</a>します。04はその寄りのあと、99%と森や林へ<a href="#motion">ドリーアウト</a>します。06は輪の周りを回りながら、1週間で1周から、同じ1週間で5回へ速くします。07は「回す速さ。」へ寄ってから、ロゴへ振ります。</p>
+<div class="tablewrap"><table><thead><tr><th>カット</th><th>区間</th><th>この区間で分かってほしいこと</th><th>声／画面</th></tr></thead><tbody>
+<tr><td><a href="#cut-01">01 昔のまま。</a></td><td>0:00.0–0:12.2（12.2秒）</td><td>勉強の根っこは昔からの基礎の積み上げ。やり方を覚えて反復する型と、机にかじりつく型がある</td><td>56字／31字</td></tr>
+<tr><td><a href="#cut-02">02 セット。</a></td><td>0:12.2–0:23.7（11.5秒）</td><td>答えを先に知るやり方は間違っていない。理解できても定着しにくく、反復までがセット</td><td>52字／32字</td></tr>
+<tr><td><a href="#cut-03">03 48%と17%。</a></td><td>0:23.7–0:49.5（25.8秒）</td><td>答えをそのまま出すAIだと、練習問題は48%上がり、AIなしの試験は使わなかった生徒より17%下がる</td><td>131字／263字</td></tr>
+<tr><td><a href="#cut-04">04 森や林。</a></td><td>0:49.5–1:09.9（20.4秒）</td><td>2年ほど前の目標は90%以上。今は99%以上。動かして直す反復で、森や林のレベルまで頭に入る</td><td>101字／42字</td></tr>
+<tr><td><a href="#cut-05">05 手札。</a></td><td>1:09.9–1:39.4（29.5秒）</td><td>新しいものを生み出すにも基礎の知識がいる。大多数は反復で足り、今どちらの勉強かを分かって進める</td><td>151字／54字</td></tr>
+<tr><td><a href="#cut-06">06 5回。</a></td><td>1:39.4–1:53.2（13.8秒）</td><td>1週間で1周だったものが1日で1周なら、同じ1週間で5回。1か月なら30倍</td><td>65字／39字</td></tr>
+<tr><td><a href="#cut-07">07 回す速さ。</a></td><td>1:53.2–2:17.2（24.0秒）</td><td>やっていることは昔と同じ基礎の積み上げ。違うのは回す速さ。質を落とさず数を回し、まず1周</td><td>105字／58字</td></tr>
+<tr><td><a href="#cut-08">08 エンドロゴ</a></td><td>2:17.2–2:22.7（5.5秒）</td><td>制作表示</td><td>0字／0字</td></tr>
+</tbody></table></div>
+<p class="small">字数は空白と改行を除き、句読点を含みます。画面は各カットの「画面の文字」に掲げた文言の合計です。同じカットの中で同じ語が二度出るときは一度だけ数えます。別のカットに同じ語が出るときは、カットごとに数えます。03の出典にある英語の空白はこの規則で数に入れていません。空白を残すと03は284字、画面の合計は540字です。07の24.0秒には結びを受け取る約3秒を含み、表の合計を137.2秒にするための0.1秒も含みます。声の合計661字、画面の合計519字です。</p>
+
+<h2 id="cuts">カット表・絵コンテ</h2>
+<p>各カットの開始と終了を画像で示します。コマ画は構図の設計資料です。番号、はじめ、おわりは画像の外だけに書きます。章表示、テロップ帯、エンドクレジットは入れません。03の棒の長さの比は上へ48、下へ17を守ります。06の輪は、はじめが1つ、おわりが5つです。ほかの秒数、位置、角度は参考値です。制作側は動きの狙いと可読性を満たす方法を選べます。大きな画面運動を入口と出口だけに限定しません。カメラの名前は<a href="../docs/techniques/camera-cheatsheet.md">カメラワークと切り替えの名前</a>に合わせ、図の層に掛けます。各カットのカメラには名前、秒数、速さ、被写体を書きます。</p>
+
+<section class="cut" id="cut-01"><div class="cuthead"><div class="num">01</div><div><h3>昔のまま。</h3><p class="small">0:00.0–0:12.2 / 12.2秒 ・ 主張 ・ 声56字／画面31字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-01-start.webp"><img src="assets/storyboard/cut-01-start.webp" width="1280" height="720" alt="二つの、型。右に二つの面。"></a><figcaption><b>はじめ</b>　「二つの、型。」右に、二つの面。</figcaption></figure><figure><a href="assets/storyboard/cut-01-end.webp"><img src="assets/storyboard/cut-01-end.webp" width="1280" height="720" alt="昔のまま。右に輪と机の面。"></a><figcaption><b>おわり</b>　「昔のまま。」右は輪と、机の面。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">二つの、<br>型。<br>基礎は、<br>昔のまま。<br>覚えて、<br>反復。<br>机に、<br>かじりつく。</p>
+<div class="label">ナレーション</div>
+<p class="voice">勉強の根っこは、昔から基礎の積み上げです。やり方を先に覚えて反復する型と、机にかじりついて生み出す型があります。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左に「二つの、」と特大の「型。」、右に同じ大きさの二つの面です。おわりは左に「基礎は、」と特大の「昔のまま。」、その下に青の「覚えて、反復。」と「机に、かじりつく。」です。右の左の面は輪、右の面は机の紙です。二つの面に文字は載せません。07の結びは「回す速さ。」をいちばん大きくし、01の「昔のまま。」とは組を変えます。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>「二つの、型。」が行のマスクから左へ入り、声の前の0.5秒のあとに着地する。右の二つの面は奥から机へ滑り込む。</li>
+<li>声の「基礎の積み上げです」で、「基礎は、昔のまま。」が大きく着地する。</li>
+<li>声の「反復する型」で輪が回り始め、「覚えて、反復。」が着地する。声の「机にかじりついて」で紙の面が立ち、「机に、かじりつく。」が着地する。</li>
+<li>読むあいだ、二つの面は左の語と逆向きにゆっくり流す。字形は崩さない。</li>
+<li>輪の傾きを、02の一続きの輪の入口にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">パン</a>。2秒、ゆっくり、左の「昔のまま。」から右の輪と机の面へ。文字は正面のまま読む。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。人の姿は描きません。机の面は勉強の場所で、顔にはしません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-02"><div class="cuthead"><div class="num">02</div><div><h3>セット。</h3><p class="small">0:12.2–0:23.7 / 11.5秒 ・ 留保 ・ 声52字／画面32字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-02-start.webp"><img src="assets/storyboard/cut-02-start.webp" width="1280" height="720" alt="理解は、できる。輪は一続き。"></a><figcaption><b>はじめ</b>　「できる。」輪は、まだ一続き。</figcaption></figure><figure><a href="assets/storyboard/cut-02-end.webp"><img src="assets/storyboard/cut-02-end.webp" width="1280" height="720" alt="定着しにくい。輪は途切れている。"></a><figcaption><b>おわり</b>　「定着しにくい。」輪は、途切れている。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">理解は、<br>できる。<br>間違っていない。<br>定着しにくい。<br>反復まで、<br>セット。</p>
+<div class="label">ナレーション</div>
+<p class="voice">答えを先に知るやり方は、間違っていません。ただし、理解できても記憶に定着しにくい。反復までがセットです。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「理解は、できる。」と、右の一続きの青い輪です。おわりは左に灰の「間違っていない。」、赤の「定着しにくい。」、特大の「セット。」です。右の輪は途中が欠けます。欠けは定着の穴で、やり方を否定する印にはしません。輪の線に文字は載せません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「間違っていません」に「間違っていない。」が灰で着地する。輪は一続きのまま残す。</li>
+<li>声の「記憶に定着しにくい」で、輪の線が途切れ、「定着しにくい。」が赤で着地する。</li>
+<li>声の「反復までがセットです」に「セット。」が大きく着地する。欠けた輪は消さない。</li>
+<li>読むあいだ、輪は止めず、欠けたままゆっくり回す。字形は崩さない。</li>
+<li>輪の下端を03の基準の線の高さにする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ティルト</a>。2秒、ゆっくり、「定着しにくい。」から「セット。」へ。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。走り方やスポーツの例えは出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-03"><div class="cuthead"><div class="num">03</div><div><h3>48%と17%。</h3><p class="small">0:23.7–0:49.5 / 25.8秒 ・ 見せ場 ・ 声131字／画面263字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-03-start.webp"><img src="assets/storyboard/cut-03-start.webp" width="1280" height="720" alt="答えが、いくらでも。棒は基準の線のところ。"></a><figcaption><b>はじめ</b>　「いくらでも。」棒は、まだ基準の線のところ。</figcaption></figure><figure><a href="assets/storyboard/cut-03-end.webp"><img src="assets/storyboard/cut-03-end.webp" width="1280" height="720" alt="48%は上へ、17%は下へ。下に出典。"></a><figcaption><b>おわり</b>　練習問題の棒は上へ、試験の棒は下へ。下に出典。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">答えが、<br>いくらでも。<br>使わなかった生徒<br>48%<br>練習問題<br>17%<br>AIなしの試験<br>答えを、<br>そのまま。<br>使わなかった生徒より<br>高校の数学でGPTを使わせた実験<br>Hamsa Bastani, Osbert Bastani, Alp Sungu, Haosen Ge, Özge Kabakcı, Rei Mariman<br>Generative AI Without Guardrails Can Harm Learning:<br>Evidence from High School Mathematics<br>https://hamsabastani.github.io/education_llm.pdf</p>
+<div class="label">ナレーション</div>
+<p class="voice">AIはいくらでも答えを出してくれるので、この弱点は表に出やすくなりました。高校の数学でGPTを使わせた実験では、答えをそのまま出すAIを使った生徒は、練習問題の成績が48%上がりました。ところがAIなしの試験では、使わなかった生徒より成績が17%下がっています。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「答えが、いくらでも。」と、右の基準の線、その線のところにまだ短い二つの棒です。線の上に「使わなかった生徒」と書きます。おわりは左に青の「48%」と「練習問題」、赤の「17%」と「AIなしの試験」、灰の「答えを、そのまま。」と「使わなかった生徒より」です。右は同じ基準の線から、青い棒が上へ、赤い棒が下へ伸びます。長さの比は48対17です。下に、研究者名、論文名、URLを小さく置きます。刊行年は開いたPDFに書かれていないので書きません。棒の面に数字は重ねません。48%を勝ちの印にせず、17%だけで「AIを使うと成績が下がる」とは書きません。声の三つの文は原稿とそのまま同じです。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>基準の線が引かれ、声の「いくらでも答えを出してくれる」に「いくらでも。」が着地する。二つの棒は線のところに短い。</li>
+<li>声の「練習問題の成績が48%上がりました」で、青い棒が下から上へ伸びて止まる。「48%」と「練習問題」が着地する。</li>
+<li>声の「17%下がっています」で、赤い棒が線から下へ沈む。「17%」と「AIなしの試験」と「使わなかった生徒より」が着地する。青い棒は消さない。</li>
+<li>声の「答えをそのまま出すAI」に「答えを、そのまま。」を着地させる。出典は棒が動き終わる前に、下へ小さく残す。</li>
+<li>読むあいだ、二つの棒は止めず、青い棒は上へ、赤い棒は下へ、わずかに流れを続ける。字形は崩さない。</li>
+<li>沈む赤い棒へ寄った画を、04の入口にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ドリーイン</a>。3秒、ゆっくり、沈む17%の棒。掛けるのは図の層です。数字と出典はぼかさない。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。論文の図表は貼りません。棒は自前です。学校名、国名、ロゴは出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-04"><div class="cuthead"><div class="num">04</div><div><h3>森や林。</h3><p class="small">0:49.5–1:09.9 / 20.4秒 ・ 根拠 ・ 声101字／画面42字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-04-start.webp"><img src="assets/storyboard/cut-04-start.webp" width="1280" height="720" alt="90%。右に四つの面。"></a><figcaption><b>はじめ</b>　「90%」。右に、四つの面。</figcaption></figure><figure><a href="assets/storyboard/cut-04-end.webp"><img src="assets/storyboard/cut-04-end.webp" width="1280" height="720" alt="99%。森や林。三つの塊。"></a><figcaption><b>おわり</b>　「99%」「森や林。」右は三つの塊。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">2年ほど前<br>90%<br>99%<br>森や林。<br>動かして、<br>直して。<br>一字一句、<br>ではない。<br>整理して、<br>読む。</p>
+<div class="label">ナレーション</div>
+<p class="voice">2年ほど前、ソースコードの90%以上をAIに書かせる目標を立てました。今は99%以上を書かせています。動かして直してを高速で回すうちに、森や林のレベルで全体像が頭に入っています。一字一句ではありません。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「2年ほど前」と特大の「90%」、右に高さが違う四つの面です。四つの面はまだ並んだだけのコードの塊です。おわりは左に特大の「99%」、その下に「森や林。」「動かして、直して。」、灰の「一字一句、ではない。」「整理して、読む。」です。右は三つの丸い塊と、その下の三つの印です。真ん中の印だけ青にします。塊は森や林のレベルで、木の絵や景色にはしません。塊の中に文字は入れません。90%は当時の目標、99%は今の割合です。同じ達成率にはしません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>03の寄りから引き始める。声の「90%以上をAIに書かせる目標」に「90%」が着地する。四つの面が下から伸びる。</li>
+<li>声の「今は99%以上」で、「90%」が「99%」へ替わり、面が三つの塊へ寄って重なる。「森や林。」が着地する。</li>
+<li>声の「動かして直して」で、下の三つの印が順に点き、真ん中が青になる。「動かして、直して。」が着地する。</li>
+<li>声の「一字一句ではありません」に「一字一句、ではない。」が着地する。「整理して、読む。」はその下に残す。声はそこまで言いません。</li>
+<li>三つの印の並びを、05の札の下端にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ドリーアウト</a>。3秒、ゆっくり、三つの塊の全景。03の寄りから引き始める。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。コードの画面、レビューの画面は出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-05"><div class="cuthead"><div class="num">05</div><div><h3>手札。</h3><p class="small">1:09.9–1:39.4 / 29.5秒 ・ 主張と留保 ・ 声151字／画面54字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-05-start.webp"><img src="assets/storyboard/cut-05-start.webp" width="1280" height="720" alt="手札。札は一枚。"></a><figcaption><b>はじめ</b>　「手札。」札は、一枚。</figcaption></figure><figure><a href="assets/storyboard/cut-05-end.webp"><img src="assets/storyboard/cut-05-end.webp" width="1280" height="720" alt="手札。札は五枚。"></a><figcaption><b>おわり</b>　「手札。」札は、五枚。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">手札。<br>基礎の、<br>知識。<br>ごくわずか。<br>全員には、<br>求められない。<br>大多数は、<br>反復。<br>集合知、<br>に近い。<br>今、<br>どちらの勉強か。</p>
+<div class="label">ナレーション</div>
+<p class="voice">新しいものを生み出すにも、基礎の知識という手札がいります。到達していないものを生み出せる人はごくわずかで、全員に求められるわけでもありません。大多数は反復で基礎を身につければ十分です。AIに考えさせればいい、とは違います。出てくるのは集合知に近いものです。今どちらの勉強かを分かって進めればいいのです。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の特大の「手札。」と、右の一枚の札です。おわりは左に「手札。」、青の「基礎の、知識。」、灰の「ごくわずか。」「全員には、求められない。」「集合知、に近い。」、墨の「大多数は、反復。」と「今、どちらの勉強か。」です。右は五枚の札が扇に重なります。札の面に文字は載せません。札は基礎の知識で、勝ち札にはしません。木星や空飛ぶ車の例えは出しません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>一枚の札が手前へ出て、声の「手札がいります」に「手札。」と「基礎の、知識。」が着地する。</li>
+<li>声の「ごくわずかで、全員に求められるわけでもありません」に、二つの灰の文が着地する。札は増えたまま残す。</li>
+<li>声の「反復で基礎を身につければ十分です」で、札が五枚まで扇に開き、「大多数は、反復。」が着地する。</li>
+<li>声の「集合知に近いものです」に「集合知、に近い。」が着地する。声の「どちらの勉強か」に「今、どちらの勉強か。」が着地する。</li>
+<li>読むあいだ、五枚の札は止めず、扇の角度を少しずつ変える。字形は崩さない。</li>
+<li>扇の弧を06の輪の円にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">クレーンアップ</a>。3秒、ゆっくり、五枚の札の上へ。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。札は白紙です。絵柄、人物、会社の印は入れません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-06"><div class="cuthead"><div class="num">06</div><div><h3>5回。</h3><p class="small">1:39.4–1:53.2 / 13.8秒 ・ 見せ場 ・ 声65字／画面39字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-06-start.webp"><img src="assets/storyboard/cut-06-start.webp" width="1280" height="720" alt="1週間で、1周。輪は一つ。"></a><figcaption><b>はじめ</b>　「1週間で、1周。」輪は一つ。下に1週間の棒。</figcaption></figure><figure><a href="assets/storyboard/cut-06-end.webp"><img src="assets/storyboard/cut-06-end.webp" width="1280" height="720" alt="5回。輪は五つ。下は同じ棒。"></a><figcaption><b>おわり</b>　「5回。」輪は五つ。下は同じ1週間の棒。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">1週間で、<br>1周。<br>1日で、<br>5回。<br>30倍。<br>1か月。<br>同じ、<br>1週間。<br>動画を、<br>1日1本。</p>
+<div class="label">ナレーション</div>
+<p class="voice">これまで1周回すのに1週間かかっていたものが1日で終わるなら、同じ1週間で5回経験できます。1か月かかっていたものなら30倍です。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「1週間で、」と特大の「1周。」、右に大きな輪が一つ、その下に1週間の棒です。おわりは左に「1日で、」「1周。」、青の特大の「5回。」、「30倍。」、灰の「1か月。」「同じ、1週間。」「動画を、1日1本。」です。右は同じ長さの棒の上に、輪が五つ並びます。五つは5回です。棒の長さははじめとおわりで変えません。輪の中に文字は入れません。「動画を、1日1本。」は輪の例の一言で、趣味の話には広げません。声の二つの文は原稿とそのまま同じです。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>一つの輪が、1週間の棒の上をゆっくり1周する。声の「1週間かかっていた」に「1週間で、1周。」が着地する。</li>
+<li>声の「1日で終わる」で、輪の回転が速くなる。「1日で、1周。」が着地する。</li>
+<li>声の「同じ1週間で5回」で、同じ棒の上に輪が五つになるまで周回が残る。「5回。」が大きく着地する。「同じ、1週間。」を棒の脇に残す。</li>
+<li>声の「30倍です」に「30倍。」と「1か月。」が着地する。「動画を、1日1本。」は、そのあと小さく残す。声はそこまで言いません。</li>
+<li>五つの輪の並びを、07の右の一つの輪へ戻す入口にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">オービット</a>。4秒、はじめはゆっくり、声の「1日で終わる」から速く、一つの輪の周り。文字は正面のまま。掛けるのは図の層です。回る角度は参考で、約30度です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。動画の画面や、制作の道具は出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-07"><div class="cuthead"><div class="num">07</div><div><h3>回す速さ。</h3><p class="small">1:53.2–2:17.2 / 24.0秒 ・ 本人の結論 ・ 声105字／画面58字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-07-start.webp"><img src="assets/storyboard/cut-07-start.webp" width="1280" height="720" alt="昔と、同じ。右に輪。"></a><figcaption><b>はじめ</b>　「同じ。」右に、輪。</figcaption></figure><figure><a href="assets/storyboard/cut-07-end.webp"><img src="assets/storyboard/cut-07-end.webp" width="1280" height="720" alt="回す速さ。右に輪。"></a><figcaption><b>おわり</b>　「回す速さ。」がいちばん大きい。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">昔と、<br>同じ。<br>回す速さ。<br>質を落とさず、<br>数を回す。<br>まず、<br>1周。<br>反映すると、<br>質は上がる。<br>不得意も、<br>補える。<br>自分の、<br>勉強法。</p>
+<div class="label">ナレーション</div>
+<p class="voice">やっていることは基礎の積み上げで、昔と同じです。違うのは回す速さ。質を落とさずに数を回すことを意識すれば、新しいことは必ず習得できます。新しい分野でも、興味を持ったらどんどん調べて、まず1周回してみてください。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「昔と、同じ。」と、右に06から戻した一つの輪です。おわりは左に特大の「回す速さ。」、灰の「質を落とさず、」、その下の「数を回す。」、青の「まず、1周。」、灰の「反映すると、質は上がる。」「不得意も、補える。」「自分の、勉強法。」です。「回す速さ。」を全編でいちばん大きくします。声の四つは原稿の最後の二つの段落と一字も違えません。不得意な分野と自分の勉強法は、その直前の文にある変わったことの残りで、画面に残します。視聴者への問いだけで閉じません。01の横の「昔のまま。」とは組を変えます。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「昔と同じです」に「同じ。」が着地する。右の輪は回したまま。</li>
+<li>声の「違うのは回す速さ」に、特大の「回す速さ。」を着地させる。輪の回転は止めない。</li>
+<li>声の「質を落とさずに数を回す」に「数を回す。」が着地する。「反映すると、質は上がる。」をその下に残す。声は反映までは言いません。</li>
+<li>声の「まず1周回してみてください」に「まず、1周。」が着地する。「不得意も、補える。」と「自分の、勉強法。」は、その前後に灰で残す。</li>
+<li>結びの約3秒も「回す速さ。」の塊をゆっくり寄せる。字形は崩さない。</li>
+<li>最後に図の層を右へ<a href="../docs/techniques/camera-cheatsheet.md">ホイップパン</a>し、ライムの全面へ渡す。ロゴの動きは、この振りが終わってから始める。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ズームイン</a>。3秒、ゆっくり、「回す速さ。」。結びのあと、ホイップパン。0.4秒、速い、図の層からライムの全面へ。ロゴの区間は固定です。振るあいだの短いぼかしに、白い加算は入れません。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。結論を視聴者への問いだけに置き換えません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-08"><div class="cuthead"><div class="num">08</div><div><h3>エンドロゴ</h3><p class="small">2:17.2–2:22.7 / 5.5秒 ・ 制作表示 ・ 声0字／画面0字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-08-start.webp"><img src="assets/storyboard/cut-08-start.webp" width="1280" height="720" alt="ライムの全面。o が上の方にある。"></a><figcaption><b>はじめ</b>　ライムの全面。o が上の方にある。</figcaption></figure><figure><a href="assets/storyboard/cut-08-end.webp"><img src="assets/storyboard/cut-08-end.webp" width="1280" height="720" alt="ライムの中央に、完成した原本のロゴ。"></a><figcaption><b>おわり</b>　中央に完成した原本のロゴ。ほかの文言はない。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">なし（ロゴのみ）</p>
+<div class="label">ナレーション</div>
+<p class="voice">なし</p>
+<div class="label">字組みと構図</div>
+<p>背景は #d2ff1a。ロゴは中央。形、書体、色、比率は変えない。本編の要素は重ねません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>0–2.6秒：原本のSVGの o の落下、バウンド、定位置への移動。</li>
+<li>2.6–3.2秒：全体が左へスライド。3.0–4.0秒：「.work」が一文字ずつ出現。</li>
+<li>4.0–5.5秒：完成状態を1.5秒保持して終える。</li>
+</ul>
+<div class="label">カメラ</div>
+<p>入りは07のホイップパン（0.4秒、速い、図の層からライムの全面）。ロゴの区間は固定。5.5秒、止め、中央のロゴ。本編からの振りは、この動きが始まる前に終えます。</p>
+<div class="label">素材と扱い</div>
+<p>リポジトリ直下の <a href="../okady-work-logo.svg">okady-work-logo.svg</a>。フレーム時刻から再現します。</p>
+</div></div></section>
+
+<h2 id="details" class="part">詳細（ここから下は補足）</h2>
+
+<h2 id="roles">声・文字・素材の分担</h2>
+<div class="tablewrap"><table><thead><tr><th>担当</th><th>受け持つこと</th><th>扱い</th></tr></thead><tbody>
+<tr><td>声</td><td>根っこは昔からの基礎の積み上げであること、二つの型、答えを先に知るやり方は間違っていないこと、定着しにくさと反復までのセット、答えがいくらでも出ること、実験の三つの文、90%の目標と99%、動かして直す反復、森や林、一字一句ではないこと、手札、ごくわずかで全員には求められないこと、大多数は反復で足りること、集合知、今どちらの勉強か、1週間と1日と5回と30倍、昔と同じで違うのは回す速さ、質を落とさず必ず習得できること、まず1周</td><td>画面の短い語と意味を合わせる。画面の全文の朗読にはしない。カット単位のまとまった文で渡す。03と06と07の声は、原稿の該当文と一字も違えない。</td></tr>
+<tr><td>文字</td><td>二つの型、昔のまま、定着しにくい、セット、48%と17%、答えをそのまま、99%、森や林、手札、5回、30倍、回す速さ、まず1周、不得意、自分の勉強法</td><td>説明の全文は載せない。01は「昔のまま。」、07は「回す速さ。」で組を変える。</td></tr>
+<tr><td>図形</td><td>二つの面、一続きの輪と欠けた輪、基準の線と上下の棒、四つの面と三つの塊、札、1週間の棒と一つの輪と五つの輪</td><td>一つの形に複数の意味を持たせない。対応は<a href="#symbols">記号と色</a>。</td></tr>
+<tr><td>動画</td><td>なし</td><td>写真も、生成映像も、この企画の本線には使わない</td></tr>
+</tbody></table></div>
+<p>ナレーションありの構成です。音声の制作は制作側の担当で、音源がまだ無いことは引き渡しを止める理由にしません。読みは「GPT＝ジーピーティー」です。AIはそのまま読みます。出典の英語は読み上げません。</p>
+
+<h2 id="claim-map">主張・根拠・留保の対応</h2>
+<div class="tablewrap"><table><thead><tr><th>役割</th><th>内容</th><th>カット</th></tr></thead><tbody>
+<tr><td>主張</td><td>勉強の根っこは、昔から基礎の積み上げ。やり方を先に覚えて反復する型と、机にかじりついて生み出す型がある。</td><td>01</td></tr>
+<tr><td>留保</td><td>答えを先に知るやり方は間違っていない。理解できても記憶に定着しにくく、反復までがセット。</td><td>02</td></tr>
+<tr><td>主張</td><td>AIは答えをいくらでも出すので、この弱点は表に出やすい。答えをそのまま出すAIを使った生徒は、練習問題の成績が48%上がり、AIなしの試験では使わなかった生徒より17%下がった。</td><td>03</td></tr>
+<tr><td>留保</td><td>48%と17%は、答えをそのまま出す条件の数字。AIを使うと成績が下がる、という要約にはしない。</td><td>03</td></tr>
+<tr><td>根拠</td><td>2年ほど前の目標はソースコードの90%以上。今は99%以上を書かせている。動かして直す反復で、森や林のレベルまで全体像が頭に入っている。</td><td>04</td></tr>
+<tr><td>留保</td><td>一字一句を覚えているわけではない。知識にしたいときは、整理して読む。</td><td>04</td></tr>
+<tr><td>主張</td><td>新しいものを生み出すにも、基礎の知識という手札がいる。</td><td>05</td></tr>
+<tr><td>留保</td><td>到達していないものを生み出せる人はごくわずかで、全員に求められるわけでもない。大多数は反復で基礎を身につければ十分。AIに考えさせればいい、とは違い、出てくるのは集合知に近い。今どちらの勉強かを分かって進める。</td><td>05</td></tr>
+<tr><td>主張</td><td>1周に1週間かかっていたものが1日で終わるなら、同じ1週間で5回。1か月なら30倍。</td><td>06</td></tr>
+<tr><td>結論</td><td>やっていることは基礎の積み上げで、昔と同じ。違うのは回す速さ。質を落とさずに数を回せば、新しいことは必ず習得できる。まず1周回してみる。</td><td>07</td></tr>
+<tr><td>留保</td><td>変わったことには、速く回せることのほか、不得意な分野を補えること、自分の勉強法を編み出せることも入る。反映を繰り返すと質は上がる。</td><td>07</td></tr>
+</tbody></table></div>
+<p>原稿の文との対応、数字が何の指標か、この動画に載せなかった論点は <a href="references.md">references.md</a>。</p>
+
+<h2 id="handoff">企画側／制作側</h2>
+<div class="tablewrap"><table><thead><tr><th>企画側で用意するもの</th><th>制作側で仕上げるもの</th></tr></thead><tbody>
+<tr><td>現行の文言、声の原稿、配分、絵コンテ16枚、原稿との対応、演出の採否、曲の条件</td><td>three.js と文字層の実装、細かな動きと同期、ナレーション、BGMと効果音、代表区間の試作と全編の書き出し</td></tr>
+<tr><td>静止コマの文字配置の点検</td><td>動いている全カットの安全域と重なりの検査、実速再生</td></tr>
+</tbody></table></div>
+<p>企画と絵コンテはこの一式です。ナレーション、BGM、効果音、本編は制作側が担当します。企画側は音源を作りません。これ以外の画像や動画が必要になったら、必要な内容を企画側へ返します。制作側は動画AIで新規の素材を作りません。</p>
+<div class="box"><b>実装の推奨：</b>Remotion＋three.js。一つの輪が速くなって五つになる動きと、基準の線から上下へ伸びる棒に three.js を使います。輪の角度と棒の長さはフレーム時刻で決め、実時間の物理演算にはしません。文字は DOM／CSS のまま、行のマスクと詰め組で組み、カメラは図の層に掛けます。文字の塊も移動と拡大をします。状態はフレーム時刻から決め、実時間の <code>requestAnimationFrame</code> のループを本編の動きにしません。ナレーションの候補は Gemini 3.8 Flash TTS、または Eleven v4。名称はユーザー指定の候補で、実行時に識別子を確認します。キーは環境変数から読み、値は書きません。</div>
+
+<h2 id="design">デザインシステム（映像の文字・色・グリッド）</h2>
+<p>紙色 #F7F4EE、墨 #1C1A17、灰 #6B6560、青 #1F4E89、赤 #C54536。青は覚えて反復する側、回る輪、練習問題の棒。赤は定着の穴と、AIなしの試験で下がる棒。灰は留保。ライム #d2ff1a はロゴだけに使います。文字は Noto Sans JP、見出し700–900、補足400–500。出典のラテン文字は、ドットのない i が欠ける書体を避けます。制作側が OFL に沿って用意します。このフォルダには同梱しません。企画書の配色とは別です。</p>
+<div class="tablewrap"><table><thead><tr><th>文字の大きさ</th><th>1920×1080の参考値</th><th>用途</th></tr></thead><tbody>
+<tr><td>大きな語</td><td>140–200px</td><td>01の「昔のまま。」、02の「セット。」、03の「48%」と「17%」、04の「99%」、05の「手札。」、06の「5回。」、07の「回す速さ。」</td></tr>
+<tr><td>主文</td><td>80–120px</td><td>定着しにくい、森や林、30倍、数を回す</td></tr>
+<tr><td>短い語</td><td>40–64px</td><td>灰の留保、出典、棒のラベル、1週間の棒の脇</td></tr>
+</tbody></table></div>
+<p>外側余白は96pxを目安にします。文字の安全域は左右64px、上下48px。1280×720の絵コンテでは左右48px、上下36pxです。01は左の語と右の二つの面、02は一続きの輪から欠けた輪、03は上下の棒、04は並んだ面から三つの塊、05は一枚から五枚の札、06は一つの輪から五つの輪、07は縦の結びです。</p>
+
+<h2 id="motion">動きの言語</h2>
+<div class="tablewrap"><table><thead><tr><th>動作</th><th>意味と使う場所</th><th>読む間・次へのつながり</th></tr></thead><tbody>
+<tr><td>二つの面が滑り込み、語が大きく着地する</td><td>01。二つの型。根っこは昔のまま。</td><td>輪を流し、02の一続きの輪へ渡す。</td></tr>
+<tr><td>輪が一続きのまま回り、途中が欠ける</td><td>02。理解はできる。定着には穴があり、反復までがセット。</td><td>輪の下端を03の基準の線にする。</td></tr>
+<tr><td>青い棒が上へ伸び、赤い棒が下へ沈む</td><td>03。練習問題は48%上がる。AIなしの試験は17%下がる。比は48対17。</td><td>沈む棒へ3秒で寄り、04へ渡す。</td></tr>
+<tr><td>四つの面が三つの塊へ寄る</td><td>04。90%の目標から99%へ。森や林のレベル。</td><td>3秒で全景まで引き、印を05へ渡す。</td></tr>
+<tr><td>一枚の札が五枚の扇になる</td><td>05。基礎の知識という手札。大多数は反復。</td><td>扇の弧を06の輪にする。</td></tr>
+<tr><td>一つの輪が速くなり、同じ棒の上に五つ残る</td><td>06。1週間で1周が、1日で1周。同じ1週間で5回。</td><td>4秒で輪の周りを回り、07の一つの輪へ戻す。</td></tr>
+<tr><td>縦の結びが着地し、右へ振る</td><td>07。昔と同じで、違うのは回す速さ。</td><td>結びの約3秒も塊を寄せ、ホイップパンでロゴへ渡す。</td></tr>
+</tbody></table></div>
+<p>1字ずつの常時の揺れ、拍ごとの脈動、文字の崩壊は使いません。文字を読ませるために画面全体を静止させず、文量、動かす層、構図で調整します。イージングの値は制作側の裁量です。棒の比、輪の数、ドリーインの3秒、オービットの4秒、ロゴの秒、決め語を声のどの語に合わせるかは、各カットに書いてあります。声の語と画面の変化を並べ、3秒以上変化のない区間を残しません。</p>
+
+<h2 id="symbols">記号と色</h2>
+<div class="tablewrap"><table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+<tr><td>墨の大きな語</td><td>本人の決め語。01の「昔のまま。」、02の「セット。」、04の「99%」、05の「手札。」、06の「5回。」、07の「回す速さ。」</td></tr>
+<tr><td>灰の語</td><td>留保と程度。間違っていない、一字一句ではない、ごくわずか、集合知、質を落とさず、不得意、自分の勉強法</td></tr>
+<tr><td>青の輪と棒</td><td>覚えて反復する側。回る輪。練習問題で48%伸びる棒。勝ちの印にはしない</td></tr>
+<tr><td>赤の語と棒</td><td>02の定着の穴。03の、AIなしの試験で17%沈む棒。警報にはしない</td></tr>
+<tr><td>欠けた輪</td><td>02。理解できても定着しにくい。やり方の否定ではない</td></tr>
+<tr><td>基準の線</td><td>03。使わなかった生徒の位置。上の48%と下の17%は、別の成績</td></tr>
+<tr><td>三つの塊</td><td>04。森や林のレベル。木の絵ではない</td></tr>
+<tr><td>五枚の札</td><td>05。基礎の知識という手札。絵柄はない</td></tr>
+<tr><td>1週間の棒と五つの輪</td><td>06。棒の長さは同じ。輪の数が1から5になる</td></tr>
+</tbody></table></div>
+
+<h2 id="character">キャラ設定</h2>
+<p>人物、顔、手は描きません。札の枚数も、棒の本数も、人の姿ではありません。吹き出しは出しません。会社名、人名、サービス名、SNSの画面は出しません。出典の研究者名だけは、03の小さな出典に書きます。</p>
+
+<h2 id="swap">差し替え候補</h2>
+<p>本線は図形と文字です。生成映像の差し替えは置きません。AI生成は未承認で、未生成です。輪も棒も札も、同じモチーフの一部だけを別の質感にしません。</p>
+
+<h2 id="assets">素材</h2>
+<div class="tablewrap"><table><thead><tr><th>ファイル</th><th>役割</th><th>使用区間</th></tr></thead><tbody>
+<tr><td><code>assets/storyboard/cut-XX-start.webp</code> と <code>cut-XX-end.webp</code></td><td>絵コンテ16枚。1280×720。08はライム。ほかは明るい紙色の図形と文字</td><td>本編に貼る完成素材ではない</td></tr>
+<tr><td><a href="../okady-work-logo.svg">okady-work-logo.svg</a></td><td>エンドロゴ</td><td>08の全区間。リポジトリ直下の原本。一式を移すときもこの相対位置を保つ</td></tr>
+</tbody></table></div>
+<p>新たに取得する写真、動画、フォントファイルはありません。Noto Sans JP は制作側が用意します。このフォルダには同梱しません。</p>
+
+<h2 id="sound">音</h2>
+<div class="box">
+<p>BGMと効果音は制作側が作ります。企画側は音源を作らず、条件だけを書きます。音源がまだ無いことは、引き渡しを止める理由にしません。</p>
+</div>
+<ul>
+<li>トーン：机の上で輪が回り、棒が伸びて沈む、乾いた前への足取り。重くしない。声の邪魔をしない音色にする。</li>
+<li>リズム：輪が一周する、棒が伸びる、語が着地する動きを支える、拍のはっきりした刻み。ゆっくりした曲に合わせて映像を遅くしない。</li>
+<li>展開：03で棒が上下に分かれるところで一段上げ、06で輪が五つのところでさらに上げる。07は結びへ向けて開く。</li>
+<li>尺と終わり方：エンドロゴの終わりまで覆い、ロゴの終了に合わせて収める。</li>
+<li>効果音：輪が一周する音、棒が伸びる音と沈む音、決め語の着地。意味のない飾りの音は入れない。48%を勝ちのファンファーレにはしない。17%を警報の連呼にはしない。</li>
+</ul>
+
+<h2 id="evidence">根拠</h2>
+<p>原稿との対応は <a href="references.md">references.md</a>。演出候補の確認と採否は <a href="effects-direction.md">effects-direction.md</a>。採否の履歴を本編の作業手順には混ぜません。</p>
+
+<h2 id="done">完成条件・確認状態</h2>
+<ul>
+<li>01と07で、根っこは昔からの基礎の積み上げだということと、違うのは回す速さだという本人の結論まで閉じる。07の声は、原稿の最後の二つの段落をそのまま残す。</li>
+<li>01の画面に、覚えて反復する型と、机にかじりつく型を残す。</li>
+<li>02は、間違っていないこと、理解できても記憶に定着しにくいこと、反復までがセットであることを、声か画面に残す。欠けた輪を、やり方の否定にしない。</li>
+<li>03は、答えをそのまま出すAI、練習問題の48%、AIなしの試験の17%、使わなかった生徒との比較、を残す。棒の比は上へ48、下へ17。出典を小さく置く。48%を勝ちにせず、「AIを使うと成績が下がる」とは書かない。声の三つの文は原稿のまま。</li>
+<li>04は、2年ほど前の90%以上という目標、今の99%以上、動かして直す反復、森や林、一字一句ではないこと、を残す。整理して読む、は画面に残す。90%と99%を同じ達成率にしない。</li>
+<li>05は、手札、ごくわずか、全員には求められない、大多数は反復、集合知、今どちらの勉強か、を声か画面に残す。札は五枚まで。木星や空飛ぶ車は出さない。</li>
+<li>06は、1週間、1日、5回、1か月、30倍、を残す。棒の長さは同じで、輪は1から5になる。声の二つの文は原稿のまま。「動画を、1日1本。」は画面の一言にとどめる。</li>
+<li>07の画面に、反映すると質は上がること、不得意も補えること、自分の勉強法、を残す。問いだけで閉じない。</li>
+<li>画面と声の数字は、48%、17%、90%、99%、1週間、1日、5回、1か月、30倍、2年ほど前だけにする。原稿にない数字、サービス名、会社名、人名は出さない。出典の研究者名は03に限る。</li>
+<li>文字の安全域を守り、棒や輪や札に文字を重ねない。08は原本のロゴの動きと、完成状態の1.5秒の保持、音の終わりを確認する。</li>
+<li>企画側の確認は絵コンテ16枚の静止と、文字のはみ出しと重なりの機械検査までです。等速の再生と試聴は、制作工程とユーザーの確認に残します。</li>
+</ul>
+</main>
+<footer><div class="inner">企画書。ナレーション、BGM、効果音、本編の実装は制作側。</div></footer>
+</body></html>
