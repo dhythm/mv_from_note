@@ -5,7 +5,7 @@
 - 完成動画：`output/AI時代の勉強法。何をどう勉強すればいいか迷っている人へ.mp4`（1920×1080・30fps・2:26.5。書き出し元は `video/out/final.mp4`。Git 管理外）
 - サムネイル：`assets/thumbnail/youtube-thumbnail-1280x720.jpg`（写しは `output/` に同じ名前の `.jpg`）。生成の記録は `assets/thumbnail/thumbnail_prompt.txt`
 - 制作一式：`video/`（再現手順は `video/README.md`）
-- 採用した生成動画：`assets/videos/adopted/cut01_writing.mp4`・`cut07_flip.mp4`（`.gitignore` の `*.mp4` により Git 管理外。原本は `assets/videos/flow/`、記録は `prompts.md`）
+- 採用した生成動画：`assets/videos/adopted/cut01_writing.mp4`・`cut07_flip.mp4`（`.gitignore` の `*.mp4` に掛かるので `git add -f` でコミット済み。再現に必要。記録は `assets/videos/flow/prompts.md`）
 
 ## 企画書から変えたこと
 
