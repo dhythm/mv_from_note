@@ -1,0 +1,15 @@
+# サムネイルの生成記録
+
+方法: Codex CLI（codex exec -s read-only -m gpt-6.1-sol）で Codex 内蔵の image_gen（GPT Image）を1回呼んだ（2026-12-06、生成1回）。
+参照画像: 本編のコマ video/out/review/still_135_71.png（07 の二つの網と光の束）。
+題字は生成させず、video/tools/thumbnail.py で本編の書体（Noto Sans JP）を重ねた:
+  エコシステムの外は、 / 事業リスクに / なり得る。 と、輪の外の灰の点に「日本」
+生成したままの PNG はリポジトリに入れない。
+
+## プロンプト
+
+A 16:9 YouTube thumbnail background image, 1536x864. Cinematic 3D render in the same style as the attached reference frame: deep navy night background (#070B14) with faint floating star-like dust, glowing electric-blue network graphics with soft bloom.
+Composition: the right 60% of the frame shows two huge glowing spherical network clusters (hundreds of tiny light points connected by thin glowing lines, each with a bright white-blue core), side by side, linked to each other by one thick bright beam of light with light particles flowing along it. Many thin glowing lines reach from the clusters to small surrounding blue dots.
+In the lower middle, far away from the clusters, one single small dim gray dot sits alone in the dark, with no line connected to it.
+The left 40% of the frame is dark empty navy space with only very faint dust, reserved for a title to be added later.
+No text, no letters, no numbers, no flags, no maps, no logos, no people, no hands.
