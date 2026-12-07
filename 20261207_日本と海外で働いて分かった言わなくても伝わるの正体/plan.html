@@ -1,0 +1,471 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>日本と海外で働いて分かった言わなくても伝わるの正体｜動画企画書</title>
+<style>
+/* デジタル庁デザインシステム（DADS）のデザイントークン（@digital-go-jp/design-tokens）に沿ったスタイル。
+   20261102 の plan.html の style を複製。動画本編の配色とは別。 */
+:root{
+  --white:#ffffff;--black:#000000;
+  --gray-50:#f2f2f2;--gray-100:#e6e6e6;--gray-200:#cccccc;--gray-420:#949494;--gray-536:#767676;--gray-600:#666666;--gray-700:#4d4d4d;--gray-800:#333333;--gray-900:#1a1a1a;
+  --key-50:#e8f1fe;--key-100:#d9e6ff;--key-200:#c5d7fb;--key-900:#0017c1;--key-1000:#00118f;--key-1100:#000071;
+  --success-bg:#e6f5ec;--success-1:#259d63;--success-2:#197a4b;
+  --warning-bg:#fbf5e0;--warning-yellow-1:#b78f00;--warning-text:#806300;
+  --warning-orange-bg:#ffeee2;--warning-orange-1:#fb5b01;--warning-orange-2:#c74700;
+  --error-1:#ec0000;--focus-yellow:#ffd43d;--visited:#8b008b;
+  --font-sans:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+  --font-mono:"Noto Sans Mono","Noto Sans JP",monospace;
+  --r-4:.25rem;--r-8:.5rem;--r-12:.75rem;--r-16:1rem;--r-full:624.9375rem;
+  --elevation-1:0 2px 8px 1px rgba(0,0,0,.1),0 1px 5px 0 rgba(0,0,0,.3);
+  --ink:var(--gray-900);--line:var(--gray-200);--mut:var(--gray-700);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--gray-800);font-family:var(--font-sans);font-size:1rem;font-weight:400;line-height:1.7;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+header .inner,main,nav .in,footer .inner{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--white);border-bottom:1px solid var(--gray-420)}
+header .inner{padding-top:40px;padding-bottom:24px}
+.strata{height:4px;background:var(--key-900)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:.875rem;line-height:1.5;color:var(--gray-700);letter-spacing:.04em}
+h1{font-size:2.25rem;line-height:1.4;font-weight:700;color:var(--gray-900);letter-spacing:.01em;margin:16px 0 8px}
+h2{font-size:1.75rem;line-height:1.5;font-weight:700;color:var(--gray-900);margin:64px 0 24px;padding:0 0 8px;border-bottom:1px solid var(--gray-420);scroll-margin-top:72px}
+h3{font-size:1.25rem;line-height:1.5;font-weight:700;color:var(--gray-900);margin:32px 0 12px}
+.cuthead h3{margin:0}
+p{margin:0 0 16px}
+.lead{font-size:1.125rem;line-height:1.6;font-weight:700;color:var(--gray-900)}
+.small{font-size:.875rem;line-height:1.7;color:var(--gray-700)}
+b,strong{font-weight:700;color:var(--gray-900)}
+a{color:var(--key-1000);text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:visited{color:var(--visited)}
+a:hover{color:var(--key-1100);text-decoration-thickness:3px}
+a:active{color:var(--warning-orange-2)}
+a:focus-visible{outline:4px solid var(--black);outline-offset:2px;background:var(--focus-yellow);color:var(--black);border-radius:var(--r-4)}
+.chip{display:inline-block;background:var(--key-50);color:var(--key-1000);border:1px solid var(--key-900);border-radius:var(--r-4);padding:2px 8px;font-size:.875rem;line-height:1.5;font-weight:700;letter-spacing:.02em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.meta span{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--r-4);padding:4px 12px;font-size:.875rem;line-height:1.5;color:var(--gray-800)}
+nav{position:sticky;top:0;background:var(--white);border-bottom:1px solid var(--gray-420);z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:12px;padding-bottom:12px;font-size:.875rem;line-height:1.5}
+nav a,nav a:visited{color:var(--key-1000);font-weight:700}
+.box{background:var(--white);border:1px solid var(--gray-420);border-radius:var(--r-8);padding:24px;margin:16px 0}
+.box > :last-child{margin-bottom:0}
+.box.accent{background:var(--key-50);border:1px solid var(--key-900);border-left:8px solid var(--key-900)}
+.box.accent .lead{margin:0}
+.tablewrap{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:var(--white);font-size:1rem;line-height:1.7;margin:16px 0;border-top:1px solid var(--gray-420)}
+.tablewrap table{margin:0}
+th,td{border-bottom:1px solid var(--gray-420);padding:12px 16px;text-align:left;vertical-align:top}
+th{background:var(--gray-50);color:var(--gray-900);font-weight:700;font-size:.875rem;line-height:1.5;border-bottom:2px solid var(--gray-800);white-space:nowrap}
+tr:hover td{background:var(--key-50)}
+.cut{background:var(--white);border:1px solid var(--gray-420);border-radius:var(--r-16);padding:32px;margin:32px 0;scroll-margin-top:72px}
+.cuthead{display:flex;gap:16px;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--gray-200)}
+.cuthead p{margin:4px 0 0}
+.num{font-size:1.5rem;line-height:1;font-weight:700;color:var(--white);background:var(--key-900);border-radius:var(--r-8);min-width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none;font-feature-settings:"tnum"}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--gray-200);border-radius:var(--r-8);background:var(--white)}
+figure a:focus-visible{display:block;background:none}
+figcaption{font-size:.875rem;line-height:1.7;margin-top:8px;color:var(--gray-800)}
+.details{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 40px;margin-top:32px}
+.details p{margin:4px 0}
+.label{font-size:.875rem;line-height:1.3;font-weight:700;color:var(--key-1000);margin-top:20px;padding-left:8px;border-left:4px solid var(--key-900)}
+.details > div > .label:first-child{margin-top:0}
+.words{font-size:1.125rem;line-height:1.6;font-weight:700;color:var(--gray-900);margin:8px 0}
+.voice{background:var(--gray-50);border-left:4px solid var(--gray-600);border-radius:0 var(--r-4) var(--r-4) 0;padding:12px 16px;margin:8px 0;font-size:1rem;line-height:1.7;color:var(--gray-800)}
+ul{margin:8px 0 16px;padding-left:1.5em}
+li{margin:4px 0}
+li::marker{color:var(--gray-600)}
+code{font-family:var(--font-mono);background:var(--gray-50);border:1px solid var(--gray-200);padding:0 4px;border-radius:var(--r-4);font-size:.875em;color:var(--gray-900);word-break:break-all}
+.sw{display:inline-block;width:16px;height:16px;border-radius:var(--r-4);vertical-align:-3px;margin-right:8px;border:1px solid var(--gray-420)}
+footer{border-top:1px solid var(--gray-420);background:var(--gray-50);margin-top:80px;padding:24px 0;font-size:.875rem;color:var(--gray-700)}
+h2.part{margin-top:96px;padding:16px 24px;border:none;border-radius:var(--r-8);background:var(--gray-50);border-left:8px solid var(--gray-800);font-size:1.5rem}
+h2.part + .small{margin-top:-8px}
+.navsep{color:var(--gray-700);font-weight:700;padding-left:12px;border-left:1px solid var(--gray-420)}
+
+@media(max-width:760px){
+  header .inner,main,nav .in,footer .inner{padding:0 16px}
+  header .inner{padding-top:24px;padding-bottom:16px}
+  .frames,.details{grid-template-columns:1fr}
+  h1{font-size:1.75rem;line-height:1.5}
+  h2{font-size:1.5rem;margin-top:48px}
+  .cut{padding:20px;border-radius:var(--r-12)}
+  .box{padding:16px}
+  table{font-size:.875rem}
+  th,td{padding:8px 12px}
+  th{white-space:normal}
+}
+@media print{nav{position:static;box-shadow:none}.cut{break-inside:avoid}}
+
+</style>
+
+
+</head>
+<body>
+<header><div class="inner"><div class="eyebrow">動画企画 / 2026.12.07 <span class="chip">企画・絵コンテ</span></div>
+<h1>日本と海外で働いて分かった言わなくても伝わるの正体</h1>
+<p class="lead">言わなくても伝わるのは、関係ができてからの気持ちよさ。</p>
+<p>元記事：<a href="https://note.com/dhythm/n/n33ff8b05bbe1">日本と海外で働いて分かった言わなくても伝わるの正体</a><br>
+原稿：<code>dhythm/private-note</code> の <code>Zettelkasten/PermanentNote/20261016_日本と海外で働いて分かった言わなくても伝わるの正体.md</code>（本文は同梱しない）</p>
+<div class="meta"><span>16:9・1920×1080・毎秒30コマ</span><span>本編 1:59.7＋ロゴ 5.5秒＝2:05.2</span><span>本編8カット＋ロゴ</span><span>声 554字／画面 439字</span><span>絵コンテ18枚</span><span>ナレーションは制作工程</span><span>BGM・効果音は制作工程</span><span>実速再生は未確認</span></div>
+</div><div class="strata"></div></header>
+<nav><div class="in"><a href="#claim">この動画で伝える一文</a><a href="#viewer">視聴者</a><a href="#structure">構成と尺</a><a href="#cuts">カット表・絵コンテ</a><span class="navsep">詳細：</span><a href="#details">詳細（ここから下は補足）</a><a href="#roles">声・文字・素材の分担</a><a href="#claim-map">主張・根拠・留保の対応</a><a href="#handoff">企画側／制作側</a><a href="#design">デザインシステム（映像の文字・色・グリッド）</a><a href="#motion">動きの言語</a><a href="#symbols">記号と色</a><a href="#character">キャラ設定</a><a href="#swap">差し替え候補</a><a href="#assets">素材</a><a href="#sound">音</a><a href="#evidence">根拠</a><a href="#done">完成条件・確認状態</a></div></nav>
+<main>
+<h2 id="claim">この動画で伝える一文</h2>
+<div class="box accent"><p class="lead">言わなくても伝わるのは、関係ができてからの気持ちよさ。</p></div>
+<p>27字、読点1。根拠、留保、細部はこの一文に入れません。</p>
+<p>仕事の普通は、言葉にすることです。察してもらうのはアドオンで、最初から期待するものではありません。何も言わなければ、失敗しても傷がありません。外した痛みが返るのに言うから、有言実行はかっこいい。生成AIが空気を読んでも、渡すときに要るのは目的と作業と成果物です。01の「関係ができてから。」と、08の「言葉にすること。」「本物になる。」で、同じ主張が通るようにします。</p>
+<p>留保は、心地よさが悪いものではないこと、謙遜はあっていいこと、自分を守るために最初から何も言わないのは謙遜とは違うこと、に置きます。日本と海外を優劣で並べません。引っ込み思案な日本人、という一括りは置きません。最後は08で、原稿の最後の二つの段落を本人の言葉のまま読みます。視聴者への問いだけでは終わらせません。</p>
+
+<h2 id="viewer">視聴者</h2>
+<p>言わなくても伝わるのが、仕事の普通だと思っている人。見終わったあと、それは関係ができてからの気持ちよさで、仕事の普通は言葉にすることだと分かり、そのときだけあの気持ちよさが本物になる、という感覚が残ります。</p>
+
+<h2 id="structure">構成と尺</h2>
+<p>声は、香港で知らないと言えたこと、前提が違うと成立しないこと、ツーカーの心地よさ、仕事の普通は言うこと、有言実行、指示のうまい人と下手な人、目的と作業と成果物、本人の結びを受け持ちます。文字は決め語と、声が言い切らない留保を受け持ちます。吹き出しは、空のままでは届かず、言葉で埋まることを受け持ちます。全文字幕は足しません。写真も動画も使いません。図形と文字です。人物は描きません。横長の本編です。ショートにはしません。</p>
+<p>本編119.7秒、全体125.2秒です。声は554字。5.5字/秒を仮の読み速度とすると100.7秒です。残りは8カット×2秒（声の前0.5秒、後ろ1.5秒）と、08で結びを受け取る3秒です。5.5字/秒は過去の日本語ナレーションの実測（約5.5〜5.7字/秒）に合わせた目安で、語の読みと間で実測は変わります。制作側が声と画を合わせて調整します。読む速さを上げて詰めません。554÷5.5は100.7秒で、間の19秒を足すと119.7秒です。表の秒は0.1秒単位です。各カットを0.1秒に丸めた端数0.2秒は08に寄せ、合計も119.7秒です。ロゴ5.5秒を足すと125.2秒です。本編は2分を0.3秒下回ります。2分30秒は超えません。</p>
+<p>全編の軸は、空の吹き出しが言葉で埋まることです。04は三つの吹き出しが「言う。」で一つずつ埋まります。07は、画面中央の空の吹き出しに<a href="#motion">ドリーイン</a>し、中へ「目的」「作業」「成果物」の3語が打ち込まれます。08は「本物になる。」へ寄ってから、ロゴへ振ります。</p>
+<div class="tablewrap"><table><thead><tr><th>カット</th><th>区間</th><th>この区間で分かってほしいこと</th><th>声／画面</th></tr></thead><tbody>
+<tr><td><a href="#cut-01">01 言っていい。</a></td><td>0:00.0–0:12.9（12.9秒）</td><td>香港のスタートアップで、優秀な同僚も I don't know. と言った。その前の言葉は Good question.</td><td>60字／63字</td></tr>
+<tr><td><a href="#cut-02">02 出発点。</a></td><td>0:12.9–0:24.7（11.8秒）</td><td>前提を共有していない相手には、言わなくても伝わるは成立しない。まず言葉にするのが、仕事の出発点</td><td>54字／46字</td></tr>
+<tr><td><a href="#cut-03">03 心地よさ。</a></td><td>0:24.7–0:35.2（10.5秒）</td><td>ツーカーの心地よさは、人の価値だと言っていい。悪いものではない</td><td>47字／42字</td></tr>
+<tr><td><a href="#cut-04">04 言う。</a></td><td>0:35.2–0:52.3（17.1秒）</td><td>言わなくても伝わるのは、すでに関係ができているときの気持ちよさ。仕事の普通は「言う」。察してもらうのはアドオンで、最初から期待しない</td><td>83字／49字</td></tr>
+<tr><td><a href="#cut-05">05 有言実行。</a></td><td>0:52.3–1:06.8（14.5秒）</td><td>何も言っていなければ、失敗しても傷がない。外した痛みが返るのに言うから、有言実行はかっこいい。謙遜とは違う</td><td>69字／83字</td></tr>
+<tr><td><a href="#cut-06">06 違う。</a></td><td>1:06.8–1:19.3（12.5秒）</td><td>生成AIは空気を読む。それでも、指示のうまい人と下手な人で、出てくるものははっきり違う</td><td>58字／64字</td></tr>
+<tr><td><a href="#cut-07">07 目的。</a></td><td>1:19.3–1:38.0（18.7秒）</td><td>渡すときに要るのは、目的と、具体的な作業と、成果物。人に手順として渡せない仕事は、AIにも渡せない</td><td>92字／44字</td></tr>
+<tr><td><a href="#cut-08">08 本物になる。</a></td><td>1:38.0–1:59.7（21.7秒）</td><td>関係ができてからの気持ちよさ。仕事の普通は言葉にすること。そのときだけ、あの気持ちよさは本物になる</td><td>91字／48字</td></tr>
+<tr><td><a href="#cut-09">09 エンドロゴ</a></td><td>1:59.7–2:05.2（5.5秒）</td><td>制作表示</td><td>0字／0字</td></tr>
+</tbody></table></div>
+<p class="small">字数は空白と改行を除き、句読点を含みます。画面は各カットの「画面の文字」に掲げた文言の合計です。同じカットの中で同じ語が二度出るときは一度だけ数えます。別のカットに同じ語が出るときは、カットごとに数えます。08の21.7秒には、結びを受け取る3秒と、0.1秒単位の端数0.2秒を含みます。声の合計554字、画面の合計439字です。</p>
+
+<h2 id="cuts">カット表・絵コンテ</h2>
+<p>各カットの開始と終了を画像で示します。コマ画は構図の設計資料です。番号、はじめ、おわりは画像の外だけに書きます。章表示、テロップ帯、エンドクレジットは入れません。吹き出しの中の語は、その吹き出しを埋める言葉です。吹き出しの外の語は、決め語と留保です。ほかの秒数、位置、角度は参考値です。制作側は動きの狙いと可読性を満たす方法を選べます。大きな画面運動を入口と出口だけに限定しません。カメラの名前は<a href="../docs/techniques/camera-cheatsheet.md">カメラワークと切り替えの名前</a>に合わせ、図の層に掛けます。各カットのカメラには名前、秒数、速さ、被写体を書きます。</p>
+
+<section class="cut" id="cut-01"><div class="cuthead"><div class="num">01</div><div><h3>言っていい。</h3><p class="small">0:00.0–0:12.9 / 12.9秒 ・ 導入 ・ 声60字／画面63字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-01-start.webp"><img src="assets/storyboard/cut-01-start.webp" width="1280" height="720" alt="関係ができてから。右に空の吹き出し。"></a><figcaption><b>はじめ</b>　「関係ができてから。」右は、空の吹き出し。</figcaption></figure><figure><a href="assets/storyboard/cut-01-end.webp"><img src="assets/storyboard/cut-01-end.webp" width="1280" height="720" alt="言っていい。吹き出しの中に I don't know."></a><figcaption><b>おわり</b>　「言っていい。」吹き出しの中は I don't know.</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">言わなくても、<br>伝わるのは、<br>関係ができてから。<br>香港で、<br>Good question.<br>I don't know.<br>優秀な同僚も。<br>言っていい。</p>
+<div class="label">ナレーション</div>
+<p class="voice">香港のスタートアップで、優秀な同僚も I don't know. と言いました。その前に Good question. と言いました。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左に「言わなくても、」「伝わるのは、」、その下に「関係ができてから。」、下の方に灰の「香港で、」です。右は白い空の吹き出しが一つです。中に文字は入れません。おわりは左に特大の「言っていい。」、「優秀な同僚も。」、灰の Good question. と「関係ができてから。」です。右の吹き出しの中に I don't know. を置きます。しっぽは人のいない余白へ向けます。顔も手も描きません。08の結びは「本物になる。」をいちばん大きくし、01の「言っていい。」とは組を変えます。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>「言わなくても、」「関係ができてから。」が行のマスクから左へ入り、声の前の0.5秒のあとに着地する。空の吹き出しは奥から机へ滑り込む。</li>
+<li>声の Good question. に、その語が灰で着地する。吹き出しは空のまま残す。</li>
+<li>声の I don't know. で、その語が吹き出しの中へ打ち込まれる。「優秀な同僚も。」「言っていい。」が着地する。</li>
+<li>読むあいだ、吹き出しは止めず、左の語と逆向きにゆっくり流す。字形は崩さない。</li>
+<li>埋まった吹き出しの輪郭を、02で言葉が届かない吹き出しへ渡す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">パン</a>。3秒、ゆっくり、空の吹き出しから、中の I don't know. へ。文字は正面のまま読む。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。吹き出しは白紙です。人物、顔、手、国籍の名、人数は出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-02"><div class="cuthead"><div class="num">02</div><div><h3>出発点。</h3><p class="small">0:12.9–0:24.7 / 11.8秒 ・ 主張 ・ 声54字／画面46字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-02-start.webp"><img src="assets/storyboard/cut-02-start.webp" width="1280" height="720" alt="成立しない。右に空の吹き出し。"></a><figcaption><b>はじめ</b>　「成立しない。」言葉は吹き出しの外。</figcaption></figure><figure><a href="assets/storyboard/cut-02-end.webp"><img src="assets/storyboard/cut-02-end.webp" width="1280" height="720" alt="出発点。吹き出しの中に言葉にする。"></a><figcaption><b>おわり</b>　「出発点。」吹き出しの中は「言葉にする。」</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">成立しない。<br>逆の意味で、<br>届く。<br>前提が、<br>違う。<br>出発点。<br>まず、<br>言葉にする。<br>国も経歴も、<br>違う同僚。</p>
+<div class="label">ナレーション</div>
+<p class="voice">相手が同じ前提を持っていないとき、言わなくても伝わるは成立しません。まず言葉にする。それが仕事の出発点です。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左に錆色の特大「成立しない。」、「逆の意味で、」「届く。」、灰の「前提が、」「違う。」です。右の吹き出しは空のままです。言葉は吹き出しの外に置き、中には入れません。おわりは左に特大の「出発点。」、青の「まず、」、灰の「国も経歴も、」「違う同僚。」、小さめの「成立しない。」です。右の吹き出しの中に「言葉にする。」を置きます。国籍の列と人数は出しません。逆の意味で届くことと、国も経歴も違う同僚であることは、画面に残します。声はそこまで言いません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「成立しません」に「成立しない。」が大きく着地する。「逆の意味で、」「届く。」は吹き出しの外を横切り、中へ入らない。</li>
+<li>声の「まず言葉にする」で「まず、」が着地し、「言葉にする。」が吹き出しの中へ入る。</li>
+<li>声の「仕事の出発点です」に「出発点。」が大きく着地する。「国も経歴も、」「違う同僚。」をその下に残す。</li>
+<li>読むあいだ、外の語と吹き出しを逆向きにずらす。字形は崩さない。</li>
+<li>中へ入った吹き出しを、03で並ぶ二つの吹き出しへ渡す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ティルト</a>。3秒、ゆっくり、吹き出しの外の語から「出発点。」へ。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。国旗、人数、地図は出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-03"><div class="cuthead"><div class="num">03</div><div><h3>心地よさ。</h3><p class="small">0:24.7–0:35.2 / 10.5秒 ・ 気持ちよさ ・ 声47字／画面42字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-03-start.webp"><img src="assets/storyboard/cut-03-start.webp" width="1280" height="720" alt="ツーカー。空の吹き出しが二つ並ぶ。"></a><figcaption><b>はじめ</b>　「ツーカー。」吹き出しは、すでに二つ並ぶ。</figcaption></figure><figure><a href="assets/storyboard/cut-03-end.webp"><img src="assets/storyboard/cut-03-end.webp" width="1280" height="720" alt="心地よさ。右の吹き出しに本当に、楽。"></a><figcaption><b>おわり</b>　「心地よさ。」右の吹き出しに「本当に、楽。」</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">ツーカー。<br>本当に、楽。<br>心地よさ。<br>人の価値。<br>悪いものでは、<br>ない。<br>阿吽の呼吸。<br>軽くなる。</p>
+<div class="label">ナレーション</div>
+<p class="voice">ツーカーの相手は本当に楽です。この心地よさは、人の価値だと言っていい。悪いものではありません。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左上の「ツーカー。」「本当に、楽。」と、横に並ぶ二つの空の吹き出しです。二つはすでに近い位置に置きます。おわりは左に特大の「心地よさ。」、青の「人の価値。」、灰の「悪いものでは、」「ない。」、下に「阿吽の呼吸。」「軽くなる。」です。右の吹き出しの中に「本当に、楽。」を置きます。心地よさを、悪いものとしては描きません。人の姿は描きません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>二つの吹き出しが、横から寄って並ぶ。声の「本当に楽です」に「ツーカー。」と「本当に、楽。」が着地する。</li>
+<li>声の「人の価値だと言っていい」に「心地よさ。」と「人の価値。」が着地する。</li>
+<li>声の「悪いものではありません」に、灰の「悪いものでは、」「ない。」が着地する。「阿吽の呼吸。」「軽くなる。」は画面に残す。声はそこまで言いません。</li>
+<li>読むあいだ、二つの吹き出しは間隔を保ったまま、同じ向きへゆっくり進む。字形は崩さない。</li>
+<li>並んだ吹き出しを、04の三つの空の吹き出しへ渡す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">トラッキング</a>。4秒、ゆっくり、並んだ二つの吹き出し。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。二人の人物、顔、手は描きません。並ぶのは吹き出しです。</p>
+</div></div></section>
+
+<section class="cut" id="cut-04"><div class="cuthead"><div class="num">04</div><div><h3>言う。</h3><p class="small">0:35.2–0:52.3 / 17.1秒 ・ 主張 ・ 声83字／画面49字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-04-start.webp"><img src="assets/storyboard/cut-04-start.webp" width="1280" height="720" alt="関係ができている。空の吹き出しが三つ。"></a><figcaption><b>はじめ</b>　「関係ができている。」吹き出しは、三つとも空。</figcaption></figure><figure><a href="assets/storyboard/cut-04-end.webp"><img src="assets/storyboard/cut-04-end.webp" width="1280" height="720" alt="言う。三つの吹き出しが言うで埋まる。"></a><figcaption><b>おわり</b>　三つの吹き出しが「言う。」で埋まる。いちばん大きいのは下。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">すでに、<br>関係ができている。<br>気持ちよさ。<br>普通は、<br>言う。<br>当然ではない。<br>最初から、<br>期待しない。<br>アドオン。</p>
+<div class="label">ナレーション</div>
+<p class="voice">言わなくても伝わるのは、すでに関係ができているときの気持ちよさです。仕事の普通は、「言う」です。察してやってくれるのはアドオンで、最初から期待するものではありません。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の灰の「すでに、」、墨の「関係ができている。」、灰の「気持ちよさ。」です。右は空の吹き出しが三つです。上に二つ、下に一つ、下がいちばん大きいです。おわりは左に灰の「普通は、」「当然ではない。」「最初から、」「期待しない。」「アドオン。」です。三つの吹き出しの中に、同じ「言う。」が入ります。下の一つをいちばん大きくします。「アドオン。」は吹き出しの外に置き、中の「言う。」と同じ大きさにはしません。察してもらうことを、仕事の普通の絵にはしません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「すでに関係ができているときの気持ちよさです」に「すでに、」「関係ができている。」「気持ちよさ。」が着地する。三つの吹き出しは空のまま。</li>
+<li>声の「仕事の普通は、言う、です」で、吹き出しが上の左、上の右、下の順に「言う。」で埋まる。下の「言う。」がいちばん大きい。</li>
+<li>声の「アドオンで、最初から期待するものではありません」に「アドオン。」「当然ではない。」「最初から、」「期待しない。」が灰で着地する。吹き出しの外に置く。</li>
+<li>読むあいだ、三つの吹き出しは止めず、上下を逆向きに少しずつずらす。字形は崩さない。</li>
+<li>いちばん大きい「言う。」を、05の有言実行の吹き出しへ渡す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">クレーンアップ</a>。3秒、ゆっくり、上の小さな「言う。」から、下の大きな「言う。」へ。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。本線は、白い空の吹き出しが「言う。」で一つずつ埋まる動きです。人物は描きません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-05"><div class="cuthead"><div class="num">05</div><div><h3>有言実行。</h3><p class="small">0:52.3–1:06.8 / 14.5秒 ・ 主張と留保 ・ 声69字／画面83字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-05-start.webp"><img src="assets/storyboard/cut-05-start.webp" width="1280" height="720" alt="傷が、ない。右に空の吹き出し。"></a><figcaption><b>はじめ</b>　「傷が、ない。」右の吹き出しは空。</figcaption></figure><figure><a href="assets/storyboard/cut-05-end.webp"><img src="assets/storyboard/cut-05-end.webp" width="1280" height="720" alt="有言実行。吹き出しの中にも有言実行。"></a><figcaption><b>おわり</b>　「有言実行。」が左と、吹き出しの中。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">傷が、ない。<br>やらなくても。<br>成功したときだけ。<br>姑息。<br>有言実行。<br>かっこいい。<br>痛みが、返る。<br>謙遜は、あっていい。<br>守るために、<br>何も言わない。<br>謙遜とは、違う。<br>責任から、逃げる。</p>
+<div class="label">ナレーション</div>
+<p class="voice">何も言っていなければ、やらなくても、失敗しても、傷がありません。外した痛みが自分に返ってくるのに、それでも言うから、有言実行はかっこいい。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左に錆色の「傷が、ない。」、「やらなくても。」、灰の「成功したときだけ。」、錆色の「姑息。」です。右の吹き出しは空です。空であることが、傷がない側です。おわりは左に青の「有言実行。」、「かっこいい。」、錆色の「痛みが、返る。」、灰の「謙遜は、あっていい。」「守るために、」「何も言わない。」、墨の「謙遜とは、違う。」、錆色の「責任から、逃げる。」です。右の吹き出しの中にも「有言実行。」を置きます。謙遜を消す絵にはしません。空の吹き出しを、言ったあとの失敗の絵にはしません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「傷がありません」に「傷が、ない。」「やらなくても。」が着地する。吹き出しは空のまま。「成功したときだけ。」「姑息。」をその下に残す。声はそこまで言いません。</li>
+<li>声の「痛みが自分に返ってくる」に「痛みが、返る。」が着地する。</li>
+<li>声の「有言実行はかっこいい」に「有言実行。」が左と吹き出しの中へ着地し、「かっこいい。」が続く。</li>
+<li>「謙遜は、あっていい。」「守るために、」「何も言わない。」「謙遜とは、違う。」「責任から、逃げる。」は画面に残す。声はそこまで言いません。</li>
+<li>読むあいだ、空だった側の余白と、埋まった吹き出しを逆向きにずらす。字形は崩さない。</li>
+<li>埋まった吹き出しを、06の薄い吹き出しの入口にする。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">パン</a>。4秒、ゆっくり、空の吹き出しから「有言実行。」へ。文字は正面のまま。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。傷の絵、血、人物は描きません。空の吹き出しが、傷がない側です。</p>
+</div></div></section>
+
+<section class="cut" id="cut-06"><div class="cuthead"><div class="num">06</div><div><h3>違う。</h3><p class="small">1:06.8–1:19.3 / 12.5秒 ・ 主張 ・ 声58字／画面64字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-06-start.webp"><img src="assets/storyboard/cut-06-start.webp" width="1280" height="720" alt="空気を、読む。薄い吹き出しにだろう。"></a><figcaption><b>はじめ</b>　「空気を、読む。」吹き出しは薄く、「だろう。」</figcaption></figure><figure><a href="assets/storyboard/cut-06-end.webp"><img src="assets/storyboard/cut-06-end.webp" width="1280" height="720" alt="違う。うまい人の吹き出しと、下手な人の薄い吹き出し。"></a><figcaption><b>おわり</b>　「違う。」白い吹き出しは「うまい人。」薄い吹き出しは「下手な人。」</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">空気を、読む。<br>賢い。<br>分かってくれる、<br>だろう。<br>はっきり、<br>違う。<br>言葉にしたかで。<br>伝える力を、<br>手放して、<br>得はない。<br>うまい人。<br>下手な人。</p>
+<div class="label">ナレーション</div>
+<p class="voice">生成AIは、文脈や雰囲気からも意味を汲みます。それでも、指示のうまい人と下手な人で、出てくるものははっきり違います。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「空気を、読む。」、灰の「賢い。」「分かってくれる、」「だろう。」です。右は薄い吹き出しで、中も灰の「だろう。」です。夜の色にはしません。おわりは左に「はっきり、」、特大の「違う。」、「言葉にしたかで。」、灰の「伝える力を、」「手放して、」、錆色の「得はない。」です。右上の白い吹き出しに「うまい人。」、右下の薄い吹き出しに「下手な人。」を置きます。二つの吹き出しは同じ形で、濃さだけを変えます。操作画面は描きません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「意味を汲みます」に「空気を、読む。」が着地する。薄い吹き出しの中は「だろう。」のまま。「賢い。」「分かってくれる、」を左に残す。声はそこまで言いません。</li>
+<li>声の「はっきり違います」に「はっきり、」「違う。」が大きく着地する。白い吹き出しへ「うまい人。」、薄い吹き出しへ「下手な人。」が入る。</li>
+<li>「言葉にしたかで。」「伝える力を、」「手放して、」「得はない。」は画面に残す。声はそこまで言いません。</li>
+<li>読むあいだ、白い吹き出しと薄い吹き出しを逆向きにずらす。字形は崩さない。</li>
+<li>白い吹き出しの輪郭を、07の中央の空の吹き出しへ渡す。空気で埋まった薄さは07で一度空に戻す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ラックフォーカス</a>。3秒、ゆっくり、薄い吹き出しから、白い吹き出しの「うまい人。」へ。文字はぼかさない。掛けるのは図の層です。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。生成AIの操作画面、ロゴ、会話の画面は出しません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-07"><div class="cuthead"><div class="num">07</div><div><h3>目的。</h3><p class="small">1:19.3–1:38.0 / 18.7秒 ・ 見せ場 ・ 声92字／画面44字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-07-start.webp"><img src="assets/storyboard/cut-07-start.webp" width="1280" height="720" alt="では動かない。中央に大きな空の吹き出し。"></a><figcaption><b>はじめ</b>　中央の吹き出しは空。「では動かない。」</figcaption></figure><figure><a href="assets/storyboard/cut-07-end.webp"><img src="assets/storyboard/cut-07-end.webp" width="1280" height="720" alt="吹き出しの中に目的、作業、成果物。"></a><figcaption><b>おわり</b>　吹き出しの中に「目的」「作業」「成果物」。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">いい感じに、<br>では動かない。<br>目的<br>作業<br>成果物<br>手順として、<br>渡せない。<br>ほどいてから。<br>遅れていく。</p>
+<div class="label">ナレーション</div>
+<p class="voice">いい感じにやっておいて、では期待どおりに動きません。渡すときに要るのは、その仕事の目的と、具体的な作業と、どんな成果物がほしいかです。人に手順として渡せない仕事は、AIにも渡せません。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の灰の「いい感じに、」、錆色の「では動かない。」です。画面の中央から右を、一つの大きな空の吹き出しが占めます。中に文字は入れません。おわりも同じ吹き出しです。中に「目的」「作業」「成果物」を三行で置きます。左に「手順として、」、錆色の「渡せない。」、灰の「ほどいてから。」、錆色の「遅れていく。」です。三語は吹き出しの中だけに置き、左の留保とは重ねません。このカットの「目的」「作業」「成果物」を、全編でいちばん大きい三行にします。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「期待どおりに動きません」のあいだ、空の吹き出しへ寄る。「いい感じに、」「では動かない。」は左に残す。</li>
+<li>声の「目的と、具体的な作業と、どんな成果物がほしいかです」に合わせて、「目的」「作業」「成果物」の順に、語の塊のまま吹き出しの中へ打つ。1字ずつ散らさない。</li>
+<li>声の「AIにも渡せません」に「手順として、」「渡せない。」が着地する。「ほどいてから。」「遅れていく。」は画面に残す。声はそこまで言いません。</li>
+<li>三語が揃ったあとも、吹き出しは止めず、ゆっくり手前へ残す。字形は崩さない。</li>
+<li>三行の塊を08の「言葉にすること。」へ渡す。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ドリーイン</a>。3秒、ゆっくり、吹き出し。この18.7秒の中で行い、尺には足しません。掛けるのは図の層です。文字はぼかさない。寄ったあとも、三語が吹き出しの中に収まります。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字が本線です。夜の会議室の生成映像へ差し替える候補は、<a href="#swap">差し替え候補</a>に状態だけを書きます。今回は生成しません。絵コンテも、このカットも、明るい紙色のままです。</p>
+</div></div></section>
+
+<section class="cut" id="cut-08"><div class="cuthead"><div class="num">08</div><div><h3>本物になる。</h3><p class="small">1:38.0–1:59.7 / 21.7秒 ・ 本人の結論 ・ 声91字／画面48字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-08-start.webp"><img src="assets/storyboard/cut-08-start.webp" width="1280" height="720" alt="言葉にすること。右に空の吹き出し。"></a><figcaption><b>はじめ</b>　「言葉にすること。」右の吹き出しは空。</figcaption></figure><figure><a href="assets/storyboard/cut-08-end.webp"><img src="assets/storyboard/cut-08-end.webp" width="1280" height="720" alt="本物になる。吹き出しの中にそのときだけ。"></a><figcaption><b>おわり</b>　「本物になる。」吹き出しの中は「そのときだけ。」</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">関係ができてから。<br>気持ちよさ。<br>言葉にすること。<br>本物になる。<br>そのときだけ。<br>やってくれる人が、<br>いる。</p>
+<div class="label">ナレーション</div>
+<p class="voice">言わなくても伝わるのは、関係ができてからの気持ちよさです。仕事の普通は、言葉にすることです。その上で、言わなくてもやってくれる人がいる。そのときだけ、あの気持ちよさは本物になります。</p>
+<div class="label">字組みと構図</div>
+<p>はじめは左の「関係ができてから。」、特大の「気持ちよさ。」、青の「言葉にすること。」です。右の吹き出しは空です。おわりは左に特大の「本物になる。」、青の「そのときだけ。」、灰の「やってくれる人が、」、墨の「いる。」、下に灰の「気持ちよさ。」です。右の吹き出しの中に「そのときだけ。」を置きます。「本物になる。」を全編でいちばん大きくします。声の四つは、原稿の最後の二つの段落と一字も違えません。問いだけで閉じません。01の横の「言っていい。」とは組を変えます。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>声の「関係ができてからの気持ちよさです」に「関係ができてから。」「気持ちよさ。」が着地する。吹き出しは空のまま。</li>
+<li>声の「言葉にすることです」に「言葉にすること。」が着地する。</li>
+<li>声の「やってくれる人がいる」に「やってくれる人が、」「いる。」が着地する。</li>
+<li>声の「本物になります」に、特大の「本物になる。」と、吹き出しの中の「そのときだけ。」を着地させる。</li>
+<li>結びの3秒も「本物になる。」の塊をゆっくり寄せる。字形は崩さない。</li>
+<li>最後に図の層を右へ<a href="../docs/techniques/camera-cheatsheet.md">ホイップパン</a>し、ライムの全面へ渡す。ロゴの動きは、この振りが終わってから始める。</li>
+</ul>
+<div class="label">カメラ</div>
+<p><a href="../docs/techniques/camera-cheatsheet.md">ズームイン</a>。3秒、ゆっくり、「本物になる。」。結びのあと、ホイップパン。0.4秒、速い、図の層からライムの全面へ。ロゴの区間は固定です。振るあいだの短いぼかしに、白い加算は入れません。</p>
+<div class="label">素材と扱い</div>
+<p>図形と文字。結論を視聴者への問いだけに置き換えません。</p>
+</div></div></section>
+
+<section class="cut" id="cut-09"><div class="cuthead"><div class="num">09</div><div><h3>エンドロゴ</h3><p class="small">1:59.7–2:05.2 / 5.5秒 ・ 制作表示 ・ 声0字／画面0字</p></div></div>
+<div class="frames"><figure><a href="assets/storyboard/cut-09-start.webp"><img src="assets/storyboard/cut-09-start.webp" width="1280" height="720" alt="ライムの全面。o が上の方にある。"></a><figcaption><b>はじめ</b>　ライムの全面。o が上の方にある。</figcaption></figure><figure><a href="assets/storyboard/cut-09-end.webp"><img src="assets/storyboard/cut-09-end.webp" width="1280" height="720" alt="ライムの中央に、完成した原本のロゴ。"></a><figcaption><b>おわり</b>　中央に完成した原本のロゴ。ほかの文言はない。</figcaption></figure></div>
+<div class="details"><div>
+<div class="label">画面の文字（表示順）</div>
+<p class="words">なし（ロゴのみ）</p>
+<div class="label">ナレーション</div>
+<p class="voice">なし</p>
+<div class="label">字組みと構図</div>
+<p>背景は #d2ff1a。ロゴは中央。形、書体、色、比率は変えない。本編の要素は重ねません。</p>
+</div><div>
+<div class="label">文字・画面全体の動きと次への接続</div>
+<ul>
+<li>0–2.6秒：原本のSVGの o の落下、バウンド、定位置への移動。</li>
+<li>2.6–3.2秒：全体が左へスライド。3.0–4.0秒：「.work」が一文字ずつ出現。</li>
+<li>4.0–5.5秒：完成状態を1.5秒保持して終える。</li>
+</ul>
+<div class="label">カメラ</div>
+<p>入りは08のホイップパン（0.4秒、速い、図の層からライムの全面）。ロゴの区間は固定。5.5秒、止め、中央のロゴ。本編からの振りは、この動きが始まる前に終えます。</p>
+<div class="label">素材と扱い</div>
+<p>リポジトリ直下の <a href="../okady-work-logo.svg">okady-work-logo.svg</a>。フレーム時刻から再現します。</p>
+</div></div></section>
+
+<h2 id="details" class="part">詳細（ここから下は補足）</h2>
+
+<h2 id="roles">声・文字・素材の分担</h2>
+<div class="tablewrap"><table><thead><tr><th>担当</th><th>受け持つこと</th><th>扱い</th></tr></thead><tbody>
+<tr><td>声</td><td>香港で優秀な同僚も I don't know. と言ったこと、その前が Good question. であること、前提が同じでないと成立しないこと、まず言葉にすることが出発点であること、ツーカーは本当に楽で、心地よさは人の価値であり悪いものではないこと、すでに関係ができているときの気持ちよさであること、仕事の普通は「言う」であること、アドオンは最初から期待しないこと、何も言っていなければ傷がないこと、痛みが返るのに言うから有言実行はかっこいいこと、生成AIは文脈や雰囲気から意味を汲むこと、指示のうまい人と下手な人ではっきり違うこと、いい感じにでは動かないこと、目的と作業と成果物、人に手順として渡せない仕事はAIにも渡せないこと、結びの四つの文</td><td>画面の短い語と意味を合わせる。画面の全文の朗読にはしない。02の三つ、04の初めの二つ、05の二つ、06の二つ、07の三つ、08の四つは、原稿のその文と一字も違えない。04の「それは当然ではない。」は、画面の「当然ではない。」に残す。01は、国籍と職名を外した言い方である。</td></tr>
+<tr><td>文字</td><td>関係ができてから、言っていい、成立しない、出発点、心地よさ、言う、有言実行、違う、目的、作業、成果物、本物になる。声が言い切らない留保</td><td>説明の全文は載せない。01は「言っていい。」、04は「言う。」、08は「本物になる。」で組を変える。</td></tr>
+<tr><td>図形</td><td>空の吹き出し、言葉で埋まる吹き出し、薄い吹き出し、三つの「言う。」、中央の大きな吹き出し</td><td>一つの形に複数の意味を持たせない。対応は<a href="#symbols">記号と色</a>。</td></tr>
+<tr><td>動画</td><td>なし</td><td>本線は図形と文字。生成映像は未承認で、未生成</td></tr>
+</tbody></table></div>
+<p>ナレーションありの構成です。音声の制作は制作側の担当で、音源がまだ無いことは引き渡しを止める理由にしません。Good question. と I don't know. は、原稿の英語のまま読みます。AIは「エーアイ」と読みます。</p>
+
+<h2 id="claim-map">主張・根拠・留保の対応</h2>
+<div class="tablewrap"><table><thead><tr><th>役割</th><th>内容</th><th>カット</th></tr></thead><tbody>
+<tr><td>主張</td><td>言わなくても伝わるのは、関係ができてからの気持ちよさ。</td><td>01、08</td></tr>
+<tr><td>主張</td><td>香港のスタートアップで、優秀な同僚も I don't know. と言った。その前は Good question.</td><td>01</td></tr>
+<tr><td>主張</td><td>前提を共有していない相手には、言わなくても伝わるは成立しない。まず言葉にする。それが仕事の出発点。</td><td>02</td></tr>
+<tr><td>根拠</td><td>知っている人に伝わる言葉も、前提を共有していない人には逆の意味で届く。国も経歴も違う同僚のあいだでは、それがはっきりする。</td><td>02</td></tr>
+<tr><td>主張</td><td>ツーカーの相手は本当に楽。この心地よさは人の価値だと言っていい。悪いものではない。</td><td>03</td></tr>
+<tr><td>根拠</td><td>阿吽の呼吸がそろうと、こちらまで軽くなる。</td><td>03</td></tr>
+<tr><td>主張</td><td>言わなくても伝わるのは、すでに関係ができているときの気持ちよさ。仕事の普通は「言う」。</td><td>04</td></tr>
+<tr><td>留保</td><td>察してやってくれるのはアドオンで、当然ではない。最初から期待するものではない。</td><td>04</td></tr>
+<tr><td>主張</td><td>何も言っていなければ、やらなくても、失敗しても、傷がない。外した痛みが返るのに言うから、有言実行はかっこいい。</td><td>05</td></tr>
+<tr><td>留保</td><td>成功したときだけ褒められるのは姑息。謙遜はあっていい。自分を守るために最初から何も言わないのは、謙遜とは違う。言うべきことを言わないのは、責任から逃げること。</td><td>05</td></tr>
+<tr><td>主張</td><td>生成AIは文脈や雰囲気からも意味を汲む。それでも、指示のうまい人と下手な人で、出てくるものははっきり違う。</td><td>06</td></tr>
+<tr><td>根拠</td><td>「まあ、分かってくれるだろう」が通りやすい。人がどこまで言葉にしたかで結果が変わる。伝える力を手放して、得をすることはない。</td><td>06</td></tr>
+<tr><td>主張</td><td>いい感じにやっておいて、では動かない。渡すときに要るのは目的と、具体的な作業と、成果物。人に手順として渡せない仕事は、AIにも渡せない。</td><td>07</td></tr>
+<tr><td>根拠</td><td>感覚のままの作業は、手順にほどいてからでないと載らない。空気を読んでくれる道具が来たからこそ、言葉にしない人から遅れていく。</td><td>07</td></tr>
+<tr><td>結論</td><td>関係ができてからの気持ちよさ。仕事の普通は言葉にすること。言わなくてもやってくれる人がいる。そのときだけ、あの気持ちよさは本物になる。</td><td>08</td></tr>
+</tbody></table></div>
+<p>原稿の文との対応、この動画に載せなかった論点は <a href="references.md">references.md</a>。</p>
+
+<h2 id="handoff">企画側／制作側</h2>
+<div class="tablewrap"><table><thead><tr><th>企画側で用意するもの</th><th>制作側で仕上げるもの</th></tr></thead><tbody>
+<tr><td>現行の文言、声の原稿、配分、絵コンテ18枚、原稿との対応、演出の採否、曲の条件</td><td>three.js と文字層の実装、細かな動きと同期、ナレーション、BGMと効果音、代表区間の試作と全編の書き出し</td></tr>
+<tr><td>静止コマの文字配置の点検</td><td>動いている全カットの安全域と重なりの検査、実速再生</td></tr>
+</tbody></table></div>
+<p>企画と絵コンテはこの一式です。ナレーション、BGM、効果音、本編は制作側が担当します。企画側は音源を作りません。これ以外の画像や動画が必要になったら、必要な内容を企画側へ返します。制作側は動画AIで新規の素材を作りません。</p>
+<div class="box"><b>実装の推奨：</b>Remotion＋three.js。空の吹き出し、中へ入る語、04の三つが順に埋まる動き、07のドリーインに three.js を使います。吹き出しの位置、カメラの位置、語の打刻はフレーム時刻で決め、実時間の物理演算にはしません。文字は DOM／CSS のまま、行のマスクと詰め組で組み、カメラは図の層に掛けます。文字の塊も移動と拡大をします。状態はフレーム時刻から決め、実時間の <code>requestAnimationFrame</code> のループを本編の動きにしません。ナレーションの候補は Gemini 3.8 Flash TTS、または Eleven v4。名称はユーザー指定の候補で、実行時に識別子を確認します。キーは環境変数から読み、値は書きません。</div>
+
+<h2 id="design">デザインシステム（映像の文字・色・グリッド）</h2>
+<p>紙色 #F4F1EA、墨 #1C1A16、灰 #7A746C、青 #1D4E89、錆 #B04E2A。吹き出しの中は白。06の薄い吹き出しは #E8E4DC。青は、吹き出しを埋めた言葉。錆は、成立しない、傷がない、姑息、渡せない、遅れていく。灰は留保と、空気で汲んだ「だろう。」。ライム #d2ff1a はロゴだけに使います。文字は Noto Sans JP、見出し700–900、補足400–500。制作側が OFL に沿って用意します。このフォルダには同梱しません。企画書の配色とは別です。</p>
+<div class="tablewrap"><table><thead><tr><th>文字の大きさ</th><th>1920×1080の参考値</th><th>用途</th></tr></thead><tbody>
+<tr><td>大きな語</td><td>140–200px</td><td>01の「言っていい。」、02の「出発点。」、03の「心地よさ。」、04の下の「言う。」、05の「有言実行。」、06の「違う。」、08の「本物になる。」</td></tr>
+<tr><td>主文</td><td>72–120px</td><td>関係ができてから、言葉にする、目的、作業、成果物、言葉にすること</td></tr>
+<tr><td>短い語</td><td>40–64px</td><td>灰の留保、吹き出しの中の短い語、Good question.</td></tr>
+</tbody></table></div>
+<p>外側余白は96pxを目安にします。文字の安全域は左右64px、上下48px。1280×720の絵コンテでは左右48px、上下36pxです。01は左の主張と右の一つの吹き出し、02は外に残る語と中へ入る語、03は横に並ぶ二つ、04は三つの吹き出し、05は空と有言実行、06は濃さの違う二つ、07は中央の大きな一つ、08は縦の結びです。</p>
+
+<h2 id="motion">動きの言語</h2>
+<div class="tablewrap"><table><thead><tr><th>動作</th><th>意味と使う場所</th><th>読む間・次へのつながり</th></tr></thead><tbody>
+<tr><td>空の吹き出しへ、I don't know. が入る</td><td>01。知らないと言える。優秀な同僚も、口にした。</td><td>3秒で空から中の語へパンし、輪郭を02へ渡す。</td></tr>
+<tr><td>語が吹き出しの外を通り過ぎ、あとから中へ入る</td><td>02。前提が違うと、逆の意味で届く。まず言葉にする。</td><td>3秒で外の語から「出発点。」へティルトする。</td></tr>
+<tr><td>二つの吹き出しが並んで進む</td><td>03。ツーカー。心地よさは悪いものではない。</td><td>4秒、並んだ二つをトラッキングする。</td></tr>
+<tr><td>三つの吹き出しが「言う。」で一つずつ埋まる</td><td>04。仕事の普通は言う。アドオンは外。</td><td>3秒で小さな「言う。」から大きな「言う。」へ昇る。</td></tr>
+<tr><td>空の吹き出しが残り、別の吹き出しが有言実行で埋まる</td><td>05。何も言わなければ傷がない。言うから、かっこいい。</td><td>4秒で空から「有言実行。」へパンする。</td></tr>
+<tr><td>薄い吹き出しと、白い吹き出し</td><td>06。空気で汲むことと、言葉にしたあとの違い。</td><td>3秒で薄い側から白い側へピントを送る。</td></tr>
+<tr><td>中央の空の吹き出しへ寄り、3語が打たれる</td><td>07。目的、作業、成果物。手順として渡せない仕事は、渡せない。</td><td>ドリーイン3秒、ゆっくり、吹き出し。語は塊のまま打つ。</td></tr>
+<tr><td>縦の結びが着地し、右へ振る</td><td>08。言葉にすること。そのときだけ、本物になる。</td><td>結びの3秒も塊を寄せ、ホイップパンでロゴへ渡す。</td></tr>
+</tbody></table></div>
+<p>1字ずつの常時の揺れ、拍ごとの脈動、文字の崩壊は使いません。07の3語は、語の塊として順に打ちます。文字を読ませるために画面全体を静止させず、文量、動かす層、構図で調整します。イージングの値は制作側の裁量です。吹き出しが空からはじまること、04で「言う。」が三つ埋まること、07のドリーインが3秒、ゆっくり、吹き出しであること、ロゴの秒、決め語を声のどの語に合わせるかは、各カットに書いてあります。声の語と画面の変化を並べ、3秒以上変化のない区間を残しません。</p>
+
+<h2 id="symbols">記号と色</h2>
+<div class="tablewrap"><table><thead><tr><th>記号</th><th>意味</th></tr></thead><tbody>
+<tr><td>墨の大きな語</td><td>本人の決め語。01の「言っていい。」、02の「出発点。」、03の「心地よさ。」、06の「違う。」、08の「本物になる。」</td></tr>
+<tr><td>青の語</td><td>吹き出しを埋めた言葉。04の「言う。」、05の「有言実行。」、07の「目的」「作業」「成果物」</td></tr>
+<tr><td>灰の語</td><td>留保と程度。悪いものではない、アドオン、謙遜はあっていい、だろう</td></tr>
+<tr><td>錆の語</td><td>成立しない、傷がない、姑息、渡せない、遅れていく。警報の連呼にはしない</td></tr>
+<tr><td>白い空の吹き出し</td><td>まだ言葉になっていない。01、02のはじめ、04のはじめ、05のはじめ、07のはじめ、08のはじめ</td></tr>
+<tr><td>言葉の入った吹き出し</td><td>言葉にした。中の語がそのカットの中身</td></tr>
+<tr><td>薄い吹き出し</td><td>06。空気で汲んだ側。夜の暗さにはしない</td></tr>
+<tr><td>吹き出しの外の語</td><td>02。前提が違うと、中へ届かない。04のアドオンも外</td></tr>
+<tr><td>三つの吹き出し</td><td>04。空が「言う。」で一つずつ埋まる。下がいちばん大きい</td></tr>
+</tbody></table></div>
+
+<h2 id="character">キャラ設定</h2>
+<p>人物、顔、手は描きません。吹き出しの数は、人の人数ではありません。しっぽは、人のいない余白へ向けます。ロゴ、操作画面、国旗は出しません。画面に出す固有の地名は、香港だけです。英語の台詞は、原稿の Good question. と I don't know. だけです。</p>
+
+<h2 id="swap">差し替え候補</h2>
+<p>本線は、白い空の吹き出しが言葉で埋まる図形と文字です。差し替え候補は、夜の会議室の、誰もいない長机の上に紙の吹き出しが一枚ずつ浮かぶ映像です。人物はいません。AI生成・未承認・未生成。</p>
+
+<h2 id="assets">素材</h2>
+<div class="tablewrap"><table><thead><tr><th>ファイル</th><th>役割</th><th>使用区間</th></tr></thead><tbody>
+<tr><td><code>assets/storyboard/cut-XX-start.webp</code> と <code>cut-XX-end.webp</code></td><td>絵コンテ18枚。1280×720。09はライム。ほかは明るい紙色の図形と文字</td><td>本編に貼る完成素材ではない</td></tr>
+<tr><td><a href="../okady-work-logo.svg">okady-work-logo.svg</a></td><td>エンドロゴ</td><td>09の全区間。リポジトリ直下の原本。一式を移すときもこの相対位置を保つ</td></tr>
+</tbody></table></div>
+<p>新たに取得する写真、動画、フォントファイルはありません。Noto Sans JP は制作側が用意します。このフォルダには同梱しません。</p>
+
+<h2 id="sound">音</h2>
+<div class="box">
+<p>BGMと効果音は制作側が作ります。企画側は音源を作らず、条件だけを書きます。音源がまだ無いことは、引き渡しを止める理由にしません。</p>
+</div>
+<ul>
+<li>トーン：空の吹き出しに言葉が一つずつ入る、乾いた前への足取り。重くしない。声の邪魔をしない音色にする。</li>
+<li>リズム：語が着地する、吹き出しが埋まる、07で寄る動きを支える、拍のはっきりした刻み。ゆっくりした曲に合わせて映像を遅くしない。</li>
+<li>展開：04で「言う。」が埋まるところで一段上げ、07で3語が打たれるところでさらに上げる。08は結びへ向けて開く。</li>
+<li>尺と終わり方：エンドロゴの終わりまで覆い、ロゴの終了に合わせて収める。</li>
+<li>効果音：吹き出しに語が入る音、決め語の着地。意味のない飾りの音は入れない。「言う」を警報の連呼にはしない。空の吹き出しが残る音を、失敗が解決した音にはしない。</li>
+</ul>
+
+<h2 id="evidence">根拠</h2>
+<p>原稿との対応は <a href="references.md">references.md</a>。演出候補の確認と採否は <a href="effects-direction.md">effects-direction.md</a>。採否の履歴を本編の作業手順には混ぜません。</p>
+
+<h2 id="done">完成条件・確認状態</h2>
+<ul>
+<li>01と08で、言わなくても伝わるのは関係ができてからの気持ちよさであることと、仕事の普通は言葉にすること、そのときだけ本物になる、まで閉じる。08の声は、原稿の最後の二つの段落をそのまま残す。</li>
+<li>01の声に、香港、Good question.、I don't know.、優秀な同僚も、を残す。吹き出しは空からはじまり、I don't know. で埋まる。国籍の列と人数は出さない。</li>
+<li>02の声は、成立しないこと、まず言葉にすること、出発点であること、を原稿の文のまま残す。逆の意味で届くことと、国も経歴も違う同僚であることは、画面に残す。言葉は一度吹き出しの外を通り、あとから中へ入る。</li>
+<li>03の声は、ツーカーは本当に楽であること、心地よさは人の価値であり悪いものではないこと、を残す。阿吽の呼吸と、軽くなることは、画面に残す。心地よさを悪いものとして描かない。</li>
+<li>04の声の初めの二つは、すでに関係ができているときの気持ちよさ、仕事の普通は「言う」、を原稿の文のまま残す。アドオンであることと、最初から期待しないことは声に残し、「それは当然ではない。」は画面の「当然ではない。」に残す。三つの吹き出しが「言う。」で一つずつ埋まる。アドオンは吹き出しの外に残す。</li>
+<li>05の声は、何も言っていなければ傷がないこと、痛みが返るのに言うから有言実行はかっこいいこと、を原稿の文のまま残す。謙遜はあっていいこと、守るために何も言わないのは謙遜とは違うこと、責任から逃げること、姑息であることは、画面に残す。</li>
+<li>06の声は、文脈や雰囲気から意味を汲むこと、うまい人と下手な人ではっきり違うこと、を原稿の文のまま残す。分かってくれるだろう、言葉にしたかで変わる、伝える力を手放して得はない、は画面に残す。薄い吹き出しを夜の暗さにしない。</li>
+<li>07の声は、いい感じにでは動かないこと、目的と具体的な作業と成果物、人に手順として渡せない仕事はAIにも渡せないこと、を原稿の文のまま残す。ドリーインは3秒、ゆっくり、吹き出し。中へ「目的」「作業」「成果物」を語の塊のまま打つ。ほどいてから、遅れていく、は画面に残す。</li>
+<li>画面と声の地名は香港だけにする。社名と人名は出さない。原稿にない数字は出さない。「成立しません」「悪いものではありません」「最初から期待するものではありません」「傷がありません」の強さを、断定へ上げない。</li>
+<li>文字の安全域を守り、吹き出しの線に文字を重ねない。中に置く語は、線の内側に収める。09は原本のロゴの動きと、完成状態の1.5秒の保持、音の終わりを確認する。</li>
+<li>企画側の確認は絵コンテ18枚の静止と、文字のはみ出しと重なりの機械検査までです。等速の再生と試聴は、制作工程とユーザーの確認に残します。</li>
+</ul>
+</main>
+<footer><div class="inner">企画書。ナレーション、BGM、効果音、本編の実装は制作側。</div></footer>
+</body></html>
