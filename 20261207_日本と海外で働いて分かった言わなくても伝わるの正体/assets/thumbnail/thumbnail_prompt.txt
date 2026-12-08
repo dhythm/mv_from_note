@@ -1,0 +1,5 @@
+# サムネイルの生成記録（2026-12-08）
+# 生成: Codex CLI（codex exec、-s read-only）の内蔵 image_gen。参照画像は本編のコマ（08 の終わり、video/out/review/thumb_ref.png）。
+# 題字は生成に任せず、本編の書体（Noto Sans JP）で後から重ねる（video/tools/thumbnail.py）。
+# プロンプト（英語で渡した本文）:
+A 16:9 YouTube thumbnail, 1280x720, in the same visual style as the reference frame: a warm off-white paper background (#F4F1EA) with a very faint dot grid, and thick white paper speech bubbles with bold near-black outlines, floating in front of the paper and casting soft drop shadows. Composition: on the right half, one large white speech bubble, slightly tilted, with a short tail pointing down-left into empty space. Inside it, nothing is written; it is empty and bright. Behind it, two smaller empty speech bubbles side by side, slightly out of focus, suggesting a quiet, comfortable relationship. The left 55% of the image is clean empty paper space reserved for a large Japanese title to be added later. No text, no letters, no numbers, no people, no faces, no hands, no flags, no logos anywhere in the image. Clean, crisp, modern editorial motion-graphics look, high contrast, soft studio light from the upper left.
